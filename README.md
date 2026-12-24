@@ -21,6 +21,7 @@ The site runs without a database. The enquiry form then tells visitors it is una
 | Email, WhatsApp, social links, site address | environment variables, see `.env.example` |
 | All page wording | `src/lib/content.ts` and `src/components/sections/` |
 | Demonstration projects | `src/lib/projects.ts` |
+| Real projects kept in code | `realProjects` in `src/lib/projects.ts` |
 | Real projects and enquiries | `/admin` on the running site |
 | 3D models, materials, scenes | `src/three/` |
 

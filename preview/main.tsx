@@ -5,7 +5,7 @@ import { HomePage } from "@/components/HomePage";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SmoothScroll, scrollToId } from "@/components/SmoothScroll";
-import { demoProjects } from "@/lib/projects";
+import { withDemos } from "@/lib/projects";
 import Privacy from "@/app/(site)/privacy/page";
 import Terms from "@/app/(site)/terms/page";
 import Work from "@/app/(site)/work/[slug]/page";
@@ -19,9 +19,9 @@ window.fetch = (async (u: RequestInfo | URL, o?: RequestInit) =>
 async function view(hash: string): Promise<{ key: string; node: ReactNode }> {
   if (hash === "privacy") return { key: hash, node: <Privacy /> };
   if (hash === "terms") return { key: hash, node: <Terms /> };
-  const p = demoProjects.find((x) => hash === `work-${x.slug}`);
+  const p = withDemos().find((x) => hash === `work-${x.slug}`);
   if (p) return { key: hash, node: await Work({ params: Promise.resolve({ slug: p.slug }) }) };
-  return { key: "home", node: <HomePage projects={demoProjects} /> };
+  return { key: "home", node: <HomePage projects={withDemos()} /> };
 }
 function App() {
   const [v, setV] = useState<{ key: string; node: ReactNode } | null>(null);

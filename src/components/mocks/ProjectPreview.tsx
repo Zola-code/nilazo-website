@@ -1,5 +1,6 @@
 "use client";
 import { useRef } from "react";
+import { asset } from "@/lib/asset";
 import type { MockId, Project } from "@/lib/projects";
 import { AssistantMock, BookingMock, LogisticsMock, StoreMock } from "./mocks";
 
@@ -33,7 +34,7 @@ export function ProjectPreview({ project, flip = false, flat = false }: { projec
         <div className="relative h-[27rem] overflow-hidden bg-white text-[0.9rem] leading-snug sm:h-[30rem] xl:h-[33rem]">
           {View ? <View /> : project.imageUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={project.imageUrl} alt={`${project.title} preview`} loading="lazy" className="size-full object-cover object-top" />
+            <img src={asset(project.imageUrl)} alt={`${project.title} preview`} loading="lazy" className="size-full object-cover object-top" />
           ) : <div className="grid size-full place-items-center bg-orange p-8 text-center font-display text-5xl text-ink">{project.title}</div>}
         </div>
       </div>

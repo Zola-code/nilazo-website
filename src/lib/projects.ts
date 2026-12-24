@@ -15,6 +15,9 @@ export type Project = {
   liveUrl?: string | null;
 };
 
+/** Real projects kept in code. They come first, without a demonstration label. Pictures go in public/work. */
+export const realProjects: Project[] = [];
+
 /** Demonstration projects. These are concepts built to show capability, not client work. */
 export const demoProjects: Project[] = [
   {
@@ -66,3 +69,9 @@ export const demoProjects: Project[] = [
     mock: "booking",
   },
 ];
+
+/** Real projects first. Demonstrations fill the section until there are four. */
+export function withDemos(published: Project[] = []): Project[] {
+  const real = [...published, ...realProjects.filter((r) => !published.some((p) => p.slug === r.slug))];
+  return [...real, ...demoProjects.filter((d) => !real.some((r) => r.slug === d.slug)).slice(0, Math.max(0, 4 - real.length))];
+}

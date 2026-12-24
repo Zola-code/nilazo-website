@@ -37,8 +37,8 @@ export default async function Work({ params }: Props) {
         <div className="mt-12 md:mt-20"><ProjectPreview project={p} flat /></div>
         <div className="mt-16 grid gap-12 md:mt-28 lg:grid-cols-12">
           {p.challenge && <section className="lg:col-span-4"><h2 className="text-3xl">The challenge</h2><p className="mt-4 text-muted">{p.challenge}</p></section>}
-          {p.solution && <section className="lg:col-span-4"><h2 className="text-3xl">{p.demo ? "What we'd build" : "What we built"}</h2><p className="mt-4 text-muted">{p.solution}</p></section>}
-          <dl className="lg:col-span-4">
+          {p.solution && <section className={p.challenge ? "lg:col-span-4" : "lg:col-span-7"}><h2 className="text-3xl">{p.demo ? "What we'd build" : "What we built"}</h2><p className="mt-4 text-muted">{p.solution}</p></section>}
+          <dl className="lg:col-span-4 lg:col-start-9">
             <div className="border-t border-line py-4"><dt className="text-sm text-muted">Services delivered</dt><dd>{p.services.join(", ")}</dd></div>
             <div className="border-y border-line py-4"><dt className="text-sm text-muted">Technology used</dt><dd>{p.technology.join(", ")}</dd></div>
           </dl>

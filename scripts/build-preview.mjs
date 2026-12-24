@@ -27,6 +27,7 @@ for (const f of wanted) await cp(path.join(root, ".next/static/media", f), path.
 const brand = (await readFile(path.join(root, ".next/server/app/index.html"), "utf8")).match(/<style>(:root\{--b-[^<]+)<\/style>/)[1];
 await writeFile(path.join(out, "site.css"), brand + fixed);
 await cp(path.join(root, "public/posters"), path.join(out, "posters"), { recursive: true });
+await cp(path.join(root, "public/work"), path.join(out, "work"), { recursive: true });
 await cp(path.join(root, "public/brand"), path.join(out, "brand"), { recursive: true });
 await writeFile(path.join(out, "index.html"), `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nilazo website preview</title>

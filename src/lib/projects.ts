@@ -12,11 +12,28 @@ export type Project = {
   demo: boolean;
   mock?: MockId;
   imageUrl?: string | null;
+  /** Optional tall picture for phones */
+  imageSmall?: string;
   liveUrl?: string | null;
 };
 
 /** Real projects kept in code. They come first, without a demonstration label. Pictures go in public/work. */
-export const realProjects: Project[] = [];
+export const realProjects: Project[] = [
+  {
+    slug: "zani-eatery",
+    title: "Zani Eatery",
+    industry: "Restaurant and takeaway",
+    summary: "A 3D restaurant website for Zani Eatery in Katlehong, where scrolling builds the burger, pulls it apart and sets the wings over the fire.",
+    challenge: "",
+    solution: "A scroll-driven website that works like an animated food advert. Visitors see each layer of the burger labelled, choose one, two or three patties, and read the menu with starting prices. Photos of the real food, opening hours, directions, a phone number and links to order on Mr D and Uber Eats are all on the same page.",
+    services: ["Website Development"],
+    technology: ["Three.js", "JavaScript", "HTML", "CSS"],
+    demo: false,
+    imageUrl: "/work/zani-eatery.webp",
+    imageSmall: "/work/zani-eatery-small.webp",
+    liveUrl: "https://claude.ai/artifact/Uj1iBc7xi68a2NdUehXE1q",
+  },
+];
 
 /** Demonstration projects. These are concepts built to show capability, not client work. */
 export const demoProjects: Project[] = [

@@ -1,2 +1,2 @@
 # nilazo-website
-Digatal agency website
+Digital agency website

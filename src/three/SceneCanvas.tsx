@@ -8,7 +8,7 @@ import { isForced } from "./quality";
 export type SceneProps = { tier: Tier; active: boolean; onReady: () => void; onSlow: () => void };
 
 /** The R3F canvas every large scene shares: environment, exposure, pausing and a frame-rate guard. */
-export default function SceneCanvas({ tier, tone = "dark", active, background, fov = 32, camera, shadows = true, onReady, onSlow, children, eventSource }: SceneProps & {
+export default function SceneCanvas({ tier, tone = "light", active, background, fov = 32, camera, shadows = true, onReady, onSlow, children, eventSource }: SceneProps & {
   tone?: Tone;
   background: string;
   fov?: number;
@@ -31,6 +31,7 @@ export default function SceneCanvas({ tier, tone = "dark", active, background, f
       style={{ touchAction: "pan-y" }}
     >
       <color attach="background" args={[background]} />
+      <hemisphereLight args={["#ffffff", tone === "blue" ? "#8ea3c2" : "#d9d5d2", tone === "blue" ? 0.9 : 0.85]} />
       <Env tone={tone} />
       <Guard onReady={onReady} onSlow={onSlow} />
       {children(kit)}
@@ -43,7 +44,7 @@ function Env({ tone }: { tone: Tone }) {
   useEffect(() => {
     const t = studioEnv(gl, tone);
     scene.environment = t;
-    scene.environmentIntensity = tone === "light" ? 0.8 : 0.85;
+    scene.environmentIntensity = 0.62;
     return () => {
       scene.environment = null;
       t.dispose();

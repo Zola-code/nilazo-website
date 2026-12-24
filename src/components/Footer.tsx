@@ -8,9 +8,9 @@ const label: Record<string, string> = { ecommerce: "E-commerce", ai: "AI Solutio
 
 export function Footer() {
   const social = site.social.filter((s) => s.href || site.showPlaceholders);
-  const link = "inline-block py-1.5 text-white/85 transition-colors hover:text-cyan";
+  const link = "inline-block py-1.5 text-ink transition-colors hover:text-ember";
   return (
-    <footer className="overflow-hidden border-t border-line bg-charcoal pt-16 md:pt-24">
+    <footer className="overflow-hidden border-t border-line bg-paper pt-16 md:pt-24">
       <div className="wrap grid gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
           <Logo height={52} />
@@ -44,11 +44,11 @@ export function Footer() {
       <div className="wrap mt-16 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-sm text-muted">
         <p>© 2026 Nilazo. All Rights Reserved.</p>
         <p className="flex gap-6">
-          <Link href="/privacy" className="py-2 hover:text-white">Privacy Policy</Link>
-          <Link href="/terms" className="py-2 hover:text-white">Terms and Conditions</Link>
+          <Link href="/privacy" className="py-2 hover:text-ember">Privacy Policy</Link>
+          <Link href="/terms" className="py-2 hover:text-ember">Terms and Conditions</Link>
         </p>
       </div>
-      <p aria-hidden className="mt-6 select-none whitespace-nowrap text-center font-display text-[25.5vw] font-semibold leading-[0.72] tracking-[-0.06em] text-graphite">NILAZO</p>
+      <p aria-hidden className="mt-6 select-none whitespace-nowrap text-center font-display text-[25.5vw] font-semibold leading-[0.72] tracking-[-0.06em] text-[#e0e1e6]">NILAZO</p>
     </footer>
   );
 }

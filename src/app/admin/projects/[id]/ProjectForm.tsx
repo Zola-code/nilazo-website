@@ -28,8 +28,8 @@ export function ProjectForm({ row }: { row: ProjectRow | null }) {
         {input("live_url", "Live link", "(optional)")}
         <label className="block font-medium">Screenshot <span className="font-normal text-muted">(PNG, JPEG or WebP, up to 4 MB, landscape{row?.image_url ? ", replaces the current one" : ""})</span><input type="file" name="image" accept="image/png,image/jpeg,image/webp" className="field mt-2" /></label>
         {input("sort", "Order", "(lower numbers appear first)")}
-        <label className="flex items-center gap-3 font-medium"><input type="checkbox" name="published" className="size-5 accent-violet" checked={published} onChange={(e) => setPublished(e.target.checked)} />Published on the website</label>
-        {s.error && <p role="alert" className="text-[#ffb4b4]">{s.error}</p>}
+        <label className="flex items-center gap-3 font-medium"><input type="checkbox" name="published" className="size-5 accent-orange" checked={published} onChange={(e) => setPublished(e.target.checked)} />Published on the website</label>
+        {s.error && <p role="alert" className="text-[#a3231c]">{s.error}</p>}
         <button className="btn btn-primary" disabled={busy}>{busy ? "Saving…" : "Save project"}</button>
       </form>
       {row && (

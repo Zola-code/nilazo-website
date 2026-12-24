@@ -36,7 +36,7 @@ const desktop = { width: 1600, height: 900 };
 await Promise.all([
   run(["hero"], desktop, "", "high"),
   run(["about", "ecosystem"], desktop, "", "low"),
-  run([...services, "yard", "why", "globe"], desktop, "", "low"),
+  run(["city", ...services, "yard", "why"], desktop, "", "low"),
   run(["hero"], { width: 480, height: 1040 }, "-m", "low"),
 ]);
 await browser.close();

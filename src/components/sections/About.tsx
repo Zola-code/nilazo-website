@@ -30,10 +30,10 @@ export function About() {
     };
   }, []);
   return (
-    <section id="about" aria-labelledby="about-title" className="light">
+    <section id="about" aria-labelledby="about-title" className="bg-paper">
       <div className="wrap grid gap-8 pb-10 pt-24 md:pb-16 md:pt-40 lg:grid-cols-12">
         <Headline id="about-title" text="We Don't Just Build Digital Products. We Build Business Advantages." className="lg:col-span-8" />
-        <p className="lead self-end text-ink-muted lg:col-span-4">Nilazo is a digital solutions agency focused on helping businesses succeed in an increasingly connected world. We combine software engineering, artificial intelligence, strategic thinking and creative design to develop solutions that solve real business problems.</p>
+        <p className="lead self-end text-muted lg:col-span-4">Nilazo is a digital solutions agency focused on helping businesses succeed in an increasingly connected world. We combine software engineering, artificial intelligence, strategic thinking and creative design to develop solutions that solve real business problems.</p>
       </div>
       <div ref={track} className="lg:motion-safe:h-[270vh]">
         <div className="wrap grid items-center gap-x-10 pb-20 lg:sticky lg:top-0 lg:h-screen lg:grid-cols-12 lg:pb-0">
@@ -44,10 +44,10 @@ export function About() {
             {principles.map((p, i) => {
               const on = !long || stage === i;
               return (
-                <li key={p.title} className="border-t border-black/15 py-6 last:border-b lg:py-8">
-                  <p className={`mb-1 text-sm transition-colors duration-500 ${on ? "text-violet" : "text-ink-muted"}`}>{p.stage}</p>
-                  <h3 className={`font-display text-[clamp(1.7rem,2.6vw,2.5rem)] transition-colors duration-500 ${on ? "text-ink" : "text-ink/45"}`}>{p.title}</h3>
-                  <p className={`mt-2 max-w-sm transition-colors duration-500 ${on ? "text-ink-muted" : "text-ink-muted/70"}`}>{p.text}</p>
+                <li key={p.title} className="border-t border-line py-6 last:border-b lg:py-8">
+                  <p className={`mb-1 text-sm transition-colors duration-500 ${on ? "text-ember" : "text-muted"}`}>{p.stage}</p>
+                  <h3 className={`font-display text-[clamp(1.7rem,2.6vw,2.5rem)] transition-colors duration-500 ${on ? "text-ink" : "text-ink/65"}`}>{p.title}</h3>
+                  <p className={`mt-2 max-w-sm transition-colors duration-500 ${on ? "text-muted" : "text-muted"}`}>{p.text}</p>
                 </li>
               );
             })}

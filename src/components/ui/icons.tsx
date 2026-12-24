@@ -1,4 +1,5 @@
 import paths from "@/lib/icon-paths.json";
+import { glyphs, type Glyph } from "@/lib/glyphs";
 
 export const Arrow = () => (
   <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden><path d="M2 9h13M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -21,3 +22,7 @@ export function BrandIcon({ name, size = 24 }: { name: string; size?: number }) 
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.900" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{custom[name]}</svg>
   );
 }
+
+export const GlyphIcon = ({ name, size = 28 }: { name: Glyph; size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={glyphs[name]} /></svg>
+);

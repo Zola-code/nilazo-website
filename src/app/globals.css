@@ -4,15 +4,15 @@
 @import "@fontsource/instrument-serif/400-italic.css";
 
 @theme inline {
-  --color-charcoal: var(--b-charcoal);
-  --color-graphite: var(--b-graphite);
-  --color-violet: var(--b-violet);
-  --color-cyan: var(--b-cyan);
+  --color-paper: var(--b-paper);
+  --color-card: var(--b-card);
+  --color-ink: var(--b-ink);
   --color-muted: var(--b-muted);
   --color-line: var(--b-line);
-  --color-studio: var(--b-studio);
-  --color-ink: var(--b-studio-ink);
-  --color-ink-muted: var(--b-studio-muted);
+  --color-orange: var(--b-orange);
+  --color-ember: var(--b-ember);
+  --color-silver: var(--b-silver);
+  --color-sky: var(--b-sky);
   --font-display: "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif;
   --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
@@ -20,44 +20,46 @@
 }
 
 @layer base {
-  html { color-scheme: dark; -webkit-text-size-adjust: 100%; scroll-padding-top: 5.5rem; }
+  html { color-scheme: light; -webkit-text-size-adjust: 100%; scroll-padding-top: 5.5rem; }
   html.lenis, html.lenis body { height: auto; }
   .lenis.lenis-smooth { scroll-behavior: auto !important; }
   .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
   .lenis.lenis-stopped { overflow: hidden; }
-  body { background: var(--b-charcoal); color: var(--b-white); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  body { background: var(--b-paper); color: var(--b-ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
   h1, h2, h3 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.035em; line-height: 1.02; text-wrap: balance; }
   h3 { letter-spacing: -0.02em; line-height: 1.15; }
   p { text-wrap: pretty; }
   button, [role="button"], summary { cursor: pointer; }
-  :focus-visible { outline: 2px solid var(--b-cyan); outline-offset: 3px; border-radius: 4px; }
-  .light :focus-visible { outline-color: var(--b-violet); }
-  ::selection { background: var(--b-violet); color: #fff; }
+  :focus-visible { outline: 2px solid var(--b-ember); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: #ffd3a8; color: var(--b-ink); }
 }
 
-@utility wrap { width: 100%; max-width: 88rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 4rem); }
+@utility wrap { width: 100%; max-width: 112rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 4rem); }
 @utility h-section { font-size: clamp(2.35rem, 5.2vw, 5rem); }
 @utility lead { font-size: clamp(1.0625rem, 1.25vw, 1.25rem); line-height: 1.6; }
 
 @layer components {
-.light { background: var(--b-studio); color: var(--b-studio-ink); color-scheme: light; }
+/* The thick white tile that the 3D platforms are made of */
+.tile { background: var(--b-card); border-radius: 1.75rem; box-shadow: 0 5px 0 #dcdde1, 0 34px 50px -24px rgba(45, 45, 58, 0.32), 0 8px 18px -8px rgba(45, 45, 58, 0.12); }
+.tile-sm { background: var(--b-card); border-radius: 1.1rem; box-shadow: 0 4px 0 #dcdde1, 0 16px 24px -12px rgba(45, 45, 58, 0.3); }
+/* A lit orange line */
+.wire { background: var(--b-orange); border-radius: 99px; box-shadow: 0 0 6px rgba(245, 138, 44, 0.75), 0 0 22px rgba(245, 138, 44, 0.55); }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.7em; min-height: 3.25rem; padding: 0.75rem 1.6rem; border-radius: 0.75rem; font-weight: 550; line-height: 1.2; text-align: center; transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.25s; }
-.btn:active { transform: translateY(1px); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.7em; min-height: 3.25rem; padding: 0.75rem 1.6rem; border-radius: 0.95rem; font-weight: 600; line-height: 1.2; text-align: center; transition: background-color 0.25s, color 0.25s, box-shadow 0.25s, transform 0.25s; }
+.btn:active { transform: translateY(3px); }
 .btn svg { transition: transform 0.35s var(--ease-out-soft); flex: none; }
 .btn:hover svg { transform: translateX(4px); }
-.btn-primary { background: var(--b-violet); color: #fff; }
-.btn-primary:hover { background: #6844f2; }
-.btn-ghost { border: 1px solid rgba(255, 255, 255, 0.24); color: #fff; }
-.btn-ghost:hover { background: #fff; color: var(--b-charcoal); border-color: #fff; }
-.btn-ink { background: var(--b-studio-ink); color: #fff; }
-.btn-ink:hover { background: var(--b-violet); }
+.btn-primary { background: var(--b-orange); color: var(--b-ink); box-shadow: 0 4px 0 #cf6c14, 0 16px 30px -10px rgba(245, 138, 44, 0.65); }
+.btn-primary:hover { background: #ff9d45; }
+.btn-ghost { background: var(--b-card); color: var(--b-ink); box-shadow: 0 4px 0 #dcdde1, 0 14px 22px -10px rgba(45, 45, 58, 0.28); }
+.btn-ghost:hover { background: #fff3e6; }
+.btn-primary:active, .btn-ghost:active { box-shadow: 0 1px 0 #cfd0d6; }
 
-.field { width: 100%; min-height: 3.25rem; border-radius: 0.6rem; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(16, 17, 20, 0.7); padding: 0.75rem 0.95rem; font-size: 1rem; color: #fff; transition: border-color 0.2s; }
-.field:hover { border-color: rgba(255, 255, 255, 0.34); }
-.field:focus { outline: 2px solid var(--b-violet); outline-offset: 0; border-color: transparent; }
-.field::placeholder { color: #82858f; }
-.field[aria-invalid="true"] { border-color: #ff8f8f; }
+.field { width: 100%; min-height: 3.25rem; border-radius: 0.85rem; border: 1px solid #8b8d97; background: #f7f7f8; padding: 0.75rem 0.95rem; font-size: 1rem; color: var(--b-ink); transition: border-color 0.2s; }
+.field:hover { border-color: var(--b-ink); }
+.field:focus { outline: 2px solid var(--b-orange); outline-offset: 0; border-color: var(--b-ember); }
+.field::placeholder { color: #6a6c75; }
+.field[aria-invalid="true"] { border-color: #a3231c; }
 
 /* Scenes: the still is always there, the live canvas fades in over it */
 .scene { position: relative; }
@@ -88,7 +90,7 @@
 .prose-legal h2 { font-size: 1.5rem; margin: 2.75rem 0 0.75rem; letter-spacing: -0.02em; }
 .prose-legal p, .prose-legal li { color: var(--b-muted); margin-bottom: 0.85rem; }
 .prose-legal ul { list-style: disc; padding-left: 1.25rem; }
-.prose-legal a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.prose-legal a { color: var(--b-ember); text-decoration: underline; text-underline-offset: 3px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

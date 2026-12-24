@@ -12,7 +12,7 @@ type Pose = [number, number, number, number, number, number, number]; // x y z r
 /** One idea splits into layers of a system, then settles into a working ecosystem. */
 export default function AboutScene({ progress, ...p }: SceneProps & { progress: React.RefObject<number> }) {
   return (
-    <SceneCanvas {...p} tone="light" background={brand.studio} camera={[0, 0.4, 9]} fov={30}>
+    <SceneCanvas {...p} tone="light" background={brand.paper} camera={[0, 0.4, 9]} fov={30}>
       {(kit) => <Transformation kit={kit} progress={progress} />}
     </SceneCanvas>
   );
@@ -34,11 +34,11 @@ function pieces(kit: Kit): { o: THREE.Object3D; mid: Pose; end: Pose; delay: num
     { o: windowPanel(kit, tex.chatTexture(), 1.27, 1.52), mid: layer(3), end: [-1.62, -0.72, 0.15, 0, 0.42, 0, 0.72], delay: 0.09 },
     { o: phone(kit, 2.3), mid: [0, -1.25, 0, -1.05, 0, 0.62, 0.9], end: [0, -0.08, 0.55, 0, -0.12, 0, 1], delay: 0.04 },
     { o: bag(kit), mid: [-0.5, 1.72, 0.2, -0.4, 0.6, 0, 0.4], end: [0.78, -0.88, 1.05, 0, -0.45, 0, 0.68], delay: 0.1 },
-    { o: tile("heart", "#ffffff", brand.violet), mid: [0.5, 1.72, 0.2, -1.05, 0, 0.62, 0.7], end: [-0.72, 0.32, 1.05, 0, 0.2, 0, 0.82], delay: 0.12 },
-    { o: tile("check", brand.violet, "#ffffff"), mid: [1.45, 0.4, 0.2, -1.05, 0, 0.62, 0.6], end: [0.76, 0.42, 1.1, 0, -0.2, 0, 0.72], delay: 0.14 },
-    { o: tile("bolt", "#14151a", "#ffffff"), mid: [-1.45, 0.1, 0.2, -1.05, 0, 0.62, 0.6], end: [-0.74, -0.62, 1.2, 0, 0.25, 0, 0.62], delay: 0.16 },
-    { o: box(0.42, 0.34, 0.42, 0.03, kit.cyan), mid: [1.3, -0.8, 0.3, 0.3, 0.6, 0, 0.7], end: [-0.95, -1.18, 0.9, 0, 0.5, 0, 0.85], delay: 0.1 },
-    { o: box(0.3, 0.3, 0.3, 0.03, kit.graphite), mid: [-1.3, -0.9, 0.3, 0.3, 0.6, 0, 0.7], end: [1.28, -1.2, 0.75, 0, 0.3, 0, 0.9], delay: 0.12 },
+    { o: tile("heart", "#ffffff", brand.orange), mid: [0.5, 1.72, 0.2, -1.05, 0, 0.62, 0.7], end: [-0.72, 0.32, 1.05, 0, 0.2, 0, 0.82], delay: 0.12 },
+    { o: tile("check", brand.orange, "#ffffff"), mid: [1.45, 0.4, 0.2, -1.05, 0, 0.62, 0.6], end: [0.76, 0.42, 1.1, 0, -0.2, 0, 0.72], delay: 0.14 },
+    { o: tile("bolt", "#4a4b52", "#ffffff"), mid: [-1.45, 0.1, 0.2, -1.05, 0, 0.62, 0.6], end: [-0.74, -0.62, 1.2, 0, 0.25, 0, 0.62], delay: 0.16 },
+    { o: box(0.42, 0.34, 0.42, 0.03, kit.white), mid: [1.3, -0.8, 0.3, 0.3, 0.6, 0, 0.7], end: [-0.95, -1.18, 0.9, 0, 0.5, 0, 0.85], delay: 0.1 },
+    { o: box(0.3, 0.3, 0.3, 0.03, kit.grey), mid: [-1.3, -0.9, 0.3, 0.3, 0.6, 0, 0.7], end: [1.28, -1.2, 0.75, 0, 0.3, 0, 0.9], delay: 0.12 },
   ];
 }
 
@@ -77,18 +77,18 @@ function Transformation({ kit, progress }: { kit: Kit; progress: React.RefObject
   });
   return (
     <>
-      <directionalLight position={[-4, 6, 6]} intensity={2.4} castShadow shadow-mapSize={[2048, 2048]} shadow-normalBias={0.03} shadow-radius={7}>
+      <directionalLight position={[-4, 6, 6]} intensity={1.8} castShadow shadow-mapSize={[2048, 2048]} shadow-normalBias={0.03} shadow-radius={7}>
         <orthographicCamera attach="shadow-camera" args={[-5, 5, 5, -5, 0.1, 24]} />
       </directionalLight>
       <group ref={root}>
-        <mesh ref={idea} castShadow material={kit.violetGlow}>
+        <mesh ref={idea} castShadow material={kit.glow}>
           <icosahedronGeometry args={[0.62, 12]} />
         </mesh>
         <group ref={halo}>
           {[1, 1.28, 1.56].map((r, i) => (
             <mesh key={r} rotation={[i * 0.5, i * 0.8, 0]}>
               <torusGeometry args={[r, 0.012, 10, 120]} />
-              <meshStandardMaterial color={i === 1 ? brand.violet : "#2b2d36"} transparent roughness={0.4} />
+              <meshStandardMaterial color={i === 1 ? brand.orange : "#a4a6ae"} transparent roughness={0.4} />
             </mesh>
           ))}
         </group>
@@ -96,7 +96,7 @@ function Transformation({ kit, progress }: { kit: Kit; progress: React.RefObject
       </group>
       <mesh position={[0, -1.75, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[30, 12]} />
-        <shadowMaterial opacity={0.22} />
+        <shadowMaterial color="#3a3a44" opacity={0.24} />
       </mesh>
     </>
   );

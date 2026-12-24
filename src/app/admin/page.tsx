@@ -24,7 +24,7 @@ export default async function Admin() {
         <p className="mt-3 max-w-xl text-muted">Published projects appear first on the site. Demonstration projects fill the section until you have four of your own.</p>
         <ul className="mt-6">
           {projects.rows.map((p) => (
-            <li key={p.id} className="border-t border-line"><Link href={`/admin/projects/${p.id}`} className="flex items-center justify-between gap-4 py-4 hover:text-cyan"><span className="text-lg">{p.title} <span className="text-muted">{p.industry}</span></span><span className={p.published ? "text-cyan" : "text-muted"}>{p.published ? "Published" : "Draft"}</span></Link></li>
+            <li key={p.id} className="border-t border-line"><Link href={`/admin/projects/${p.id}`} className="flex items-center justify-between gap-4 py-4 hover:text-ember"><span className="text-lg">{p.title} <span className="text-muted">{p.industry}</span></span><span className={p.published ? "text-ember" : "text-muted"}>{p.published ? "Published" : "Draft"}</span></Link></li>
           ))}
           {!projects.rows.length && <li className="border-t border-line py-6 text-muted">No projects yet. Add your first one.</li>}
         </ul>
@@ -33,11 +33,11 @@ export default async function Admin() {
         <h2 className="text-2xl">Enquiries</h2>
         <ul className="mt-6 space-y-3">
           {enquiries.rows.map((e) => (
-            <li key={e.id} className="rounded-2xl bg-graphite p-5">
+            <li key={e.id} className="rounded-2xl bg-card p-5">
               <details>
                 <summary className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1"><span className="text-lg">{e.name}{e.business && <span className="text-muted">, {e.business}</span>}</span><span className="text-[0.95rem] text-muted">{e.handled ? "Handled" : "New"}, {e.service}, {e.created_at.toISOString().slice(0, 16).replace("T", " ")} UTC</span></summary>
                 <p className="mt-4 whitespace-pre-wrap">{e.message}</p>
-                <p className="mt-4 text-muted"><a className="text-white underline" href={`mailto:${encodeURIComponent(e.email).replace("%40", "@")}`}>{e.email}</a>{[e.phone, e.budget && `Budget: ${e.budget}`, e.engagement].filter(Boolean).map((x) => `, ${x}`)}</p>
+                <p className="mt-4 text-muted"><a className="text-ink underline" href={`mailto:${encodeURIComponent(e.email).replace("%40", "@")}`}>{e.email}</a>{[e.phone, e.budget && `Budget: ${e.budget}`, e.engagement].filter(Boolean).map((x) => `, ${x}`)}</p>
                 <form action={setHandled} className="mt-4"><input type="hidden" name="id" value={e.id} /><input type="hidden" name="handled" value={e.handled ? "0" : "1"} /><button className="btn btn-ghost">{e.handled ? "Mark as new" : "Mark as handled"}</button></form>
               </details>
             </li>

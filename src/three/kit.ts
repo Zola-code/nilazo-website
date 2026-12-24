@@ -3,39 +3,34 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { brand } from "@/lib/brand";
 
 export type Tier = "high" | "low";
-export type Tone = "dark" | "light";
+export type Tone = "light" | "blue";
 export type Model = { group: THREE.Group; update: (t: number) => void };
 export type Kit = ReturnType<typeof createKit>;
 
-/** Shared materials for one scene. Transmission needs an extra render pass, so low tier fakes it. */
-export function createKit(tier: Tier, tone: Tone = "dark") {
-  const light = tone === "light";
-  const glass = new THREE.MeshPhysicalMaterial(
-    tier === "high"
-      ? { color: light ? "#eef0ff" : "#dfe4ff", roughness: 0.06, metalness: 0, transmission: 1, thickness: 0.35, ior: 1.38, attenuationColor: new THREE.Color(light ? "#c9c2ff" : "#9d8bff"), attenuationDistance: 2.2, specularIntensity: 1, envMapIntensity: 1.3 }
-      : { color: light ? "#dcdffb" : "#aeb4e6", roughness: 0.08, metalness: 0.1, transparent: true, opacity: light ? 0.42 : 0.24, envMapIntensity: 1.6, depthWrite: false },
-  );
-  const frosted = new THREE.MeshPhysicalMaterial(
-    tier === "high"
-      ? { color: "#ffffff", roughness: 0.42, transmission: 0.92, thickness: 0.3, ior: 1.3, envMapIntensity: 1 }
-      : { color: light ? "#ffffff" : "#8d92b8", roughness: 0.5, transparent: true, opacity: light ? 0.6 : 0.3, depthWrite: false },
-  );
+/** Shared materials for one scene. "blue" is the single-colour palette of the city. */
+export function createKit(tier: Tier, tone: Tone = "light") {
+  const blue = tone === "blue";
   const std = (color: string, roughness: number, metalness: number, extra: THREE.MeshStandardMaterialParameters = {}) =>
     new THREE.MeshStandardMaterial({ color, roughness, metalness, ...extra });
+  const glow = (k: number) => std(brand.orange, 0.45, 0, { emissive: new THREE.Color(brand.orange), emissiveIntensity: k });
+  // Transmission needs an extra render pass, so low tier fakes it
+  const glass = new THREE.MeshPhysicalMaterial(
+    tier === "high"
+      ? { color: "#ffffff", roughness: 0.08, transmission: 1, thickness: 0.3, ior: 1.32, attenuationColor: new THREE.Color("#ffd9b5"), attenuationDistance: 3, envMapIntensity: 1.1 }
+      : { color: "#ffffff", roughness: 0.1, metalness: 0.05, transparent: true, opacity: 0.38, envMapIntensity: 1.5, depthWrite: false },
+  );
   return {
     tier,
     tone,
     glass,
-    frosted,
-    graphite: std(light ? "#23252d" : "#2a2d36", 0.38, 0.72),
-    matte: std(light ? "#2b2d36" : "#1d1f26", 0.62, 0.25),
-    steel: std("#d5d8e2", 0.2, 1),
-    white: std("#f4f4f7", 0.45, 0),
-    pale: std("#c9cad3", 0.55, 0.05),
-    violet: std(brand.violet, 0.32, 0.12),
-    violetGlow: std(brand.violet, 0.4, 0, { emissive: new THREE.Color(brand.violet), emissiveIntensity: light ? 0.35 : 0.9 }),
-    cyan: std(brand.cyan, 0.32, 0.1),
-    cyanGlow: std(brand.cyan, 0.4, 0, { emissive: new THREE.Color(brand.cyan), emissiveIntensity: light ? 0.3 : 0.85 }),
+    white: std(blue ? "#ccd8e9" : "#f3f3f5", 0.55, 0),
+    pale: std(blue ? "#a9bad3" : "#d9dade", 0.55, 0.05),
+    grey: std(blue ? "#7f93b1" : "#a4a6ae", 0.5, 0.2),
+    dark: std(blue ? "#42526c" : "#3d3e45", 0.5, 0.2),
+    steel: std(blue ? "#b8c7dd" : "#c9cbd2", 0.24, 0.85),
+    orange: std(brand.orange, 0.42, 0.02),
+    amber: std("#ffc48a", 0.5, 0),
+    glow: glow(0.55),
   };
 }
 
@@ -101,20 +96,17 @@ export function shadowed<T extends THREE.Mesh>(m: T) {
 /** Studio lighting rendered to an environment map, so glass and metal have something to reflect. */
 export function studioEnv(gl: THREE.WebGLRenderer, tone: Tone) {
   const s = new THREE.Scene();
-  const light = tone === "light";
-  s.background = new THREE.Color(light ? "#b9bac2" : "#1d1f29");
+  s.background = new THREE.Color(tone === "blue" ? "#8fa3c0" : "#b4b5ba");
   const card = (color: string, k: number, w: number, h: number, p: [number, number, number]) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(k), side: THREE.DoubleSide }));
     m.position.set(...p);
     m.lookAt(0, 0, 0);
     s.add(m);
   };
-  card("#ffffff", light ? 5 : 7, 7, 3, [0, 7, 1]);
-  card("#ffffff", light ? 3 : 4, 1.2, 7, [-6, 1, 4]);
-  card("#b9a8ff", light ? 1.6 : 3.4, 2.4, 7, [7, 0, 1]);
-  card("#ffffff", light ? 1.5 : 1.6, 9, 5, [0, 2, 9]);
-  card("#b8eef5", light ? 1.2 : 2.6, 1, 6, [-6, -1, -4]);
-  card("#ffffff", light ? 2 : 2.2, 6, 0.7, [2, -1, 8]);
+  card("#ffffff", 5, 7, 3, [0, 7, 1]);
+  card("#ffffff", 3, 1.2, 7, [-6, 1, 4]);
+  card("#ffffff", 2, 6, 0.7, [2, -1, 8]);
+  card("#6d6e74", 1, 3, 7, [7, 0, 1]);
   const pm = new THREE.PMREMGenerator(gl);
   const rt = pm.fromScene(s, 0.03);
   pm.dispose();

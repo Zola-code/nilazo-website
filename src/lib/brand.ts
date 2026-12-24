@@ -3,16 +3,16 @@
  * The CSS (through variables set in app/layout.tsx) and every 3D scene read from here.
  */
 export const brand = {
-  charcoal: "#101114", // primary background
-  graphite: "#191B20", // secondary background
-  violet: "#7856FF", // primary accent
-  cyan: "#58D9E8", // secondary accent
-  white: "#FFFFFF",
-  muted: "#A5A7B0",
-  line: "rgba(255,255,255,0.10)",
-  studio: "#E4E4E8", // light sections
-  studioInk: "#101114",
-  studioMuted: "#555862",
+  paper: "#EFEFF1", // page and 3D floor
+  card: "#FFFFFF", // raised surfaces
+  ink: "#1D1E22", // text
+  muted: "#5C5E66", // secondary text
+  line: "rgba(29,30,34,0.12)",
+  orange: "#F58A2C", // the accent: glowing lines, highlights, main buttons
+  ember: "#B04A00", // the accent darkened so small text stays readable on white
+  silver: "#A9ABB3", // metal and inactive details
+  sky: "#B1C1D8", // the closing section
+  skyDeep: "#3F4F69",
 } as const;
 
 export const brandCss = `:root{${Object.entries(brand)

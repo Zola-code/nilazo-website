@@ -8,7 +8,7 @@ export function yard(kit: Kit): Model {
   base.rotation.x = -Math.PI / 2;
   base.position.y = -0.06;
   group.add(base);
-  const colours = [kit.violet, kit.graphite, kit.cyan, kit.pale];
+  const colours = [kit.orange, kit.grey, kit.pale, kit.pale];
   const container = (x: number, y: number, z: number, c: number, ry = 0) => {
     const g = new THREE.Group();
     g.add(box(0.72, 0.26, 0.28, 0.012, colours[c % 4]));
@@ -30,11 +30,11 @@ export function yard(kit: Kit): Model {
   stack(1.7, 0.75, 2, [2, 1], 3);
   const shed = new THREE.Group();
   shed.add(box(1.5, 0.5, 0.9, 0.02, kit.pale));
-  const roof = box(1.56, 0.05, 0.96, 0.02, kit.graphite);
+  const roof = box(1.56, 0.05, 0.96, 0.02, kit.grey);
   roof.position.y = 0.27;
   shed.add(roof);
   for (let i = 0; i < 4; i++) {
-    const d = box(0.24, 0.28, 0.03, 0.01, i === 1 ? kit.violet : kit.matte);
+    const d = box(0.24, 0.28, 0.03, 0.01, i === 1 ? kit.orange : kit.dark);
     d.position.set(-0.52 + i * 0.35, -0.1, 0.45);
     shed.add(d);
   }
@@ -42,7 +42,7 @@ export function yard(kit: Kit): Model {
   group.add(shed);
   const route = new THREE.CatmullRomCurve3(
     [[-0.9, 0.1], [0.4, 0.06], [2, 0.05], [2.05, 0.4], [0.9, 0.45], [0.85, 1.3], [-0.5, 1.35], [-0.95, 0.9]].map(([x, z]) => new THREE.Vector3(x, 0.012, z)), true, "catmullrom", 0.3);
-  const line = new THREE.Mesh(new THREE.TubeGeometry(route, 160, 0.012, 6, true), kit.violetGlow);
+  const line = new THREE.Mesh(new THREE.TubeGeometry(route, 160, 0.012, 6, true), kit.glow);
   group.add(line);
   const trucks = [0, 1, 2].map((i) => {
     const t = new THREE.Group();
@@ -50,7 +50,7 @@ export function yard(kit: Kit): Model {
     cab.position.set(0.26, 0.14, 0);
     const load = box(0.4, 0.24, 0.21, 0.015, colours[i]);
     load.position.set(-0.05, 0.18, 0);
-    const bed = box(0.62, 0.04, 0.2, 0.01, kit.matte);
+    const bed = box(0.62, 0.04, 0.2, 0.01, kit.dark);
     bed.position.set(0.02, 0.05, 0);
     t.add(cab, load, bed);
     group.add(t);

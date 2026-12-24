@@ -1,12 +1,12 @@
 "use client";
-import { DepthOfField, EffectComposer, N8AO } from "@react-three/postprocessing";
+import { EffectComposer, N8AO, TiltShift2 } from "@react-three/postprocessing";
 
-/** Ambient occlusion and depth of field, loaded only on capable desktops. */
-export default function Effects({ focus }: { focus: number }) {
+/** Ambient occlusion and a miniature-photography blur, loaded only on capable desktops. */
+export default function Effects() {
   return (
     <EffectComposer multisampling={8}>
-      <N8AO aoRadius={0.55} intensity={2.4} distanceFalloff={0.8} halfRes quality="medium" />
-      <DepthOfField worldFocusDistance={focus} worldFocusRange={3.6} bokehScale={1.5} resolutionScale={0.5} />
+      <N8AO aoRadius={0.7} intensity={2.2} distanceFalloff={0.7} halfRes quality="medium" color="#3b3437" />
+      <TiltShift2 blur={0.06} taper={0.62} start={[0, 0.5]} end={[1, 0.5]} samples={8} />
     </EffectComposer>
   );
 }

@@ -64,13 +64,13 @@ export function EnquiryForm() {
   );
 
   return (
-    <div className="rounded-3xl bg-graphite p-6 md:p-10">
+    <div className="tile p-6 md:p-10">
       <AnimatePresence mode="wait" initial={false}>
         {state === "sent" ? (
           <motion.div key="done" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex min-h-[30rem] flex-col items-start justify-center">
-            <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden><rect width="72" height="72" rx="20" fill="var(--b-violet)" /><path d="m22 37 10 10 19-22" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden><rect width="72" height="72" rx="20" fill="var(--b-orange)" /><path d="m22 37 10 10 19-22" fill="none" stroke="var(--b-ink)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /></svg>
             <h3 ref={done} tabIndex={-1} className="mt-8 text-4xl outline-none md:text-5xl">Your enquiry is in.</h3>
-            <p className="lead mt-4 max-w-md text-white/75">Thank you. We&apos;ll read it properly and reply to the email address you gave us.</p>
+            <p className="lead mt-4 max-w-md text-muted">Thank you. We&apos;ll read it properly and reply to the email address you gave us.</p>
             <button type="button" className="btn btn-ghost mt-8" onClick={() => { setState("idle"); opened.current = Date.now(); }}>Send another enquiry</button>
           </motion.div>
         ) : (
@@ -99,9 +99,9 @@ export function EnquiryForm() {
             </div>
             <div aria-hidden className="absolute -left-[9999px]"><label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off" value={v.website} onChange={set("website")} /></label></div>
             <div className="sm:col-span-2">
-              {state === "failed" && <p role="alert" className="mb-4 rounded-xl border border-[#ff8f8f]/60 px-4 py-3 text-[#ffb4b4]">{problem}{site.email && <> You can also email <a className="underline" href={`mailto:${site.email}`}>{site.email}</a>.</>}</p>}
+              {state === "failed" && <p role="alert" className="mb-4 rounded-xl border border-[#c4483f]/60 px-4 py-3 text-[#a3231c]">{problem}{site.email && <> You can also email <a className="underline" href={`mailto:${site.email}`}>{site.email}</a>.</>}</p>}
               <button className="btn btn-primary w-full" disabled={state === "sending"}>{state === "sending" ? "Sending…" : <>Let&apos;s Build Something Great. <Arrow /></>}</button>
-              <p className="mt-4 text-sm text-muted">We use these details only to respond to your enquiry. See our <a href="/privacy" className="text-white underline underline-offset-2">Privacy Policy</a>.</p>
+              <p className="mt-4 text-sm text-muted">We use these details only to respond to your enquiry. See our <a href="/privacy" className="text-ink underline underline-offset-2">Privacy Policy</a>.</p>
             </div>
           </motion.form>
         )}
@@ -117,7 +117,7 @@ function Field({ k, label, error, optional, children }: { k: string; label: stri
     <div>
       <label htmlFor={`f-${k}`} className="mb-2 block text-[0.95rem] font-medium">{label}{optional && <span className="font-normal text-muted"> (optional)</span>}</label>
       {children}
-      {error && <p id={`e-${k}`} className="mt-1.5 text-sm text-[#ffb4b4]">{error}</p>}
+      {error && <p id={`e-${k}`} className="mt-1.5 text-sm text-[#a3231c]">{error}</p>}
     </div>
   );
 }

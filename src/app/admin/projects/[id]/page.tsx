@@ -16,7 +16,7 @@ export default async function Edit({ params }: { params: Promise<{ id: string }>
   }
   return (
     <main className="max-w-3xl">
-      <Link href="/admin" className="text-muted hover:text-white">Back to admin</Link>
+      <Link href="/admin" className="text-muted hover:text-ember">Back to admin</Link>
       <h1 className="mt-4 text-4xl">{row ? `Edit ${row.title}` : "Add project"}</h1>
       <ProjectForm row={row} />
     </main>

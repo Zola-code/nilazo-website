@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
   icons: { icon: "/icon.png", apple: "/apple-icon.png" },
 };
-export const viewport: Viewport = { themeColor: brand.charcoal, colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: brand.paper, colorScheme: "light" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

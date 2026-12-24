@@ -1,3 +1,5 @@
+import type { Glyph } from "./glyphs";
+
 export type ServiceId = "website" | "ecommerce" | "ai" | "marketing" | "management" | "software";
 
 export type Service = {
@@ -93,7 +95,14 @@ export const services: Service[] = [
 
 export const formServices = [...services.map((s) => s.formValue), "Multiple Services"] as const;
 
-export const capabilities = ["Digital Strategy", "Web Development", "AI Solutions", "Business Automation", "Digital Marketing", "Software Engineering"];
+export const capabilities: { label: string; icon: Glyph }[] = [
+  { label: "Digital Strategy", icon: "chart" },
+  { label: "Web Development", icon: "globe" },
+  { label: "AI Solutions", icon: "chat" },
+  { label: "Business Automation", icon: "gear" },
+  { label: "Digital Marketing", icon: "search" },
+  { label: "Software Engineering", icon: "code" },
+];
 
 export const principles = [
   { title: "Innovation", text: "We embrace emerging technologies to create better possibilities.", stage: "The idea" },
@@ -101,13 +110,13 @@ export const principles = [
   { title: "Impact", text: "We build solutions designed to deliver meaningful business outcomes.", stage: "The ecosystem" },
 ];
 
-export const processSteps = [
-  { title: "Discover", text: "We understand your business, objectives, challenges and opportunities." },
-  { title: "Strategise", text: "We develop a clear digital strategy and identify the right technology." },
-  { title: "Design", text: "We create intuitive interfaces and exceptional digital experiences." },
-  { title: "Develop", text: "We engineer, integrate and build your digital solution." },
-  { title: "Launch", text: "We test, optimise and deploy your solution." },
-  { title: "Grow", text: "We provide ongoing support, improvements and opportunities for growth." },
+export const processSteps: { title: string; text: string; icon: Glyph }[] = [
+  { title: "Discover", icon: "search", text: "We understand your business, objectives, challenges and opportunities." },
+  { title: "Strategise", icon: "chart", text: "We develop a clear digital strategy and identify the right technology." },
+  { title: "Design", icon: "pen", text: "We create intuitive interfaces and exceptional digital experiences." },
+  { title: "Develop", icon: "code", text: "We engineer, integrate and build your digital solution." },
+  { title: "Launch", icon: "rocket", text: "We test, optimise and deploy your solution." },
+  { title: "Grow", icon: "users", text: "We provide ongoing support, improvements and opportunities for growth." },
 ];
 
 export const stack = [

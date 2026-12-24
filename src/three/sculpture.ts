@@ -2,8 +2,8 @@ import * as THREE from "three";
 import { ball, ring, rod, type Kit, type Model } from "./kit";
 
 /**
- * The Nilazo mark as architecture: the N as glass beams, its two rings as
- * floating metal, and the signal line that breaks out of them.
+ * The Nilazo mark as architecture: the N as solid beams, its two rings
+ * floating around it, and the signal line that breaks out of them.
  * Proportions are taken from the logo artwork, with the outer ring at radius 1.
  */
 export function sculpture(kit: Kit): Model {
@@ -11,40 +11,34 @@ export function sculpture(kit: Kit): Model {
   const v = (x: number, y: number, z = 0) => new THREE.Vector3(x, y, z);
   const n = new THREE.Group();
   const beam = 0.115;
-  n.add(rod(v(-1.5, 0.75), v(-1.5, -1.08), beam, kit.glass));
-  n.add(rod(v(-1.5, 0.75), v(-0.36, -0.42), beam, kit.glass));
-  n.add(rod(v(-1.5, -1.08), v(-0.78, -0.4), beam, kit.glass));
-  n.add(rod(v(-0.41, 1.02, -0.26), v(-0.41, -1.04, -0.26), beam * 0.9, kit.glass));
-  // Metal cores inside the glass catch the light and keep the N readable
-  const core = 0.022;
-  n.add(rod(v(-1.5, 0.75), v(-1.5, -1.08), core, kit.violetGlow));
-  n.add(rod(v(-1.5, 0.75), v(-0.36, -0.42), core, kit.violetGlow));
-  n.add(rod(v(-1.5, -1.08), v(-0.78, -0.4), core, kit.steel));
-  n.add(rod(v(-0.41, 1.02, -0.26), v(-0.41, -1.04, -0.26), core, kit.cyanGlow));
+  n.add(rod(v(-1.5, 0.75), v(-1.5, -1.08), beam, kit.dark));
+  n.add(rod(v(-1.5, 0.75), v(-0.36, -0.42), beam, kit.dark));
+  n.add(rod(v(-1.5, -1.08), v(-0.78, -0.4), beam, kit.dark));
+  n.add(rod(v(-0.41, 1.02, -0.26), v(-0.41, -1.04, -0.26), beam * 0.9, kit.dark));
   const topNode = ball(0.2, kit.steel);
   topNode.position.set(-0.41, 1.04, -0.26);
-  const lowNode = ball(0.2, kit.graphite);
+  const lowNode = ball(0.2, kit.grey);
   lowNode.position.set(-0.41, -1.06, -0.26);
   n.add(topNode, lowNode);
 
   // Gapped rings, as in the mark
   const inner = new THREE.Group();
-  const innerRing = ring(0.59, 0.1, kit.violet, Math.PI * 1.62);
+  const innerRing = ring(0.59, 0.1, kit.white, Math.PI * 1.62);
   innerRing.rotation.z = -Math.PI * 0.8;
   inner.add(innerRing);
   const outer = new THREE.Group();
   const a = ring(1, 0.09, kit.steel, Math.PI * 0.95);
   a.rotation.z = -Math.PI * 0.72;
-  const b = ring(1, 0.09, kit.graphite, Math.PI * 0.62);
+  const b = ring(1, 0.09, kit.grey, Math.PI * 0.62);
   b.rotation.z = Math.PI * 0.38;
-  const c = ring(1.2, 0.012, kit.cyan);
+  const c = ring(1.2, 0.012, kit.glow);
   outer.add(a, b, c);
   outer.position.z = -0.12;
 
-  const heart = ball(0.22, kit.violetGlow);
+  const heart = ball(0.22, kit.glow);
   const signal = new THREE.Group();
-  signal.add(rod(v(0, 0, 0.1), v(0.95, 0.95, 0.34), 0.07, kit.cyan));
-  const tip = ball(0.2, kit.cyanGlow);
+  signal.add(rod(v(0, 0, 0.1), v(0.95, 0.95, 0.34), 0.07, kit.orange));
+  const tip = ball(0.2, kit.glow);
   tip.position.set(0.97, 0.97, 0.34);
   signal.add(tip);
 

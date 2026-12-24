@@ -85,7 +85,7 @@ if (typeof document !== "undefined") document.addEventListener("visibilitychange
 export async function mountOnStage(canvas: HTMLCanvasElement, o: StageOptions) {
   await fontsReady();
   const r = renderer(o.tier);
-  const tone = o.tone ?? "dark";
+  const tone = o.tone ?? "light";
   if (!envs.has(tone)) envs.set(tone, studioEnv(r, tone));
   canvas.width = size.w;
   canvas.height = size.h;
@@ -93,15 +93,15 @@ export async function mountOnStage(canvas: HTMLCanvasElement, o: StageOptions) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(o.background);
   scene.environment = envs.get(tone)!;
-  scene.environmentIntensity = tone === "light" ? 0.75 : 0.8;
-  const key = new THREE.DirectionalLight("#ffffff", tone === "light" ? 2.4 : 2.6);
+  scene.environmentIntensity = 0.62;
+  const key = new THREE.DirectionalLight("#ffffff", 1.8);
   key.position.set(-3, 5, 4);
   key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);
-  key.shadow.radius = 5;
+  key.shadow.radius = 6;
   key.shadow.normalBias = 0.03;
   Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, far: 16 });
-  scene.add(key);
+  scene.add(key, new THREE.HemisphereLight("#ffffff", "#d9d5d2", 0.85));
   const model = o.build(kit);
   const pose = new THREE.Group();
   pose.rotation.set(...(o.rotation ?? [0.1, -0.32, 0]));

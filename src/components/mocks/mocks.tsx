@@ -36,10 +36,10 @@ export function LogisticsMock() {
             const flag = l.state === "Delayed" && !seen.includes(l.id);
             return (
               <li key={l.id} className="border-t border-black/10 py-2.5">
-                <div className="flex justify-between gap-2"><span className="font-semibold">{l.id}</span><span className={flag ? "font-medium text-[#b3261e]" : "text-ink-muted"}>{l.state}</span></div>
-                <div className="flex items-center justify-between gap-2 text-ink-muted"><span>{l.what}</span>
-                  {flag && <button type="button" onClick={() => setSeen([...seen, l.id])} className="min-h-8 rounded-md bg-violet px-2.5 text-[0.8rem] font-medium text-white">Notify client</button>}
-                  {l.state === "Delayed" && !flag && <span className="text-[0.82rem] text-violet">Client notified</span>}
+                <div className="flex justify-between gap-2"><span className="font-semibold">{l.id}</span><span className={flag ? "font-medium text-[#b3261e]" : "text-muted"}>{l.state}</span></div>
+                <div className="flex items-center justify-between gap-2 text-muted"><span>{l.what}</span>
+                  {flag && <button type="button" onClick={() => setSeen([...seen, l.id])} className="min-h-8 rounded-md bg-orange px-2.5 text-[0.8rem] font-medium text-ink">Notify client</button>}
+                  {l.state === "Delayed" && !flag && <span className="text-[0.82rem] text-ember">Client notified</span>}
                 </div>
               </li>
             );
@@ -51,9 +51,9 @@ export function LogisticsMock() {
 }
 
 const goods = [
-  { name: "Column coat", price: 240, bg: "#d9d3c7", fg: "#4b4438", d: "M78 40 100 32l22 8 26 22-10 40-14-5v83H76V97l-14 5-10-40Z" },
-  { name: "Rib jumper", price: 95, bg: "#c9d2cf", fg: "#36504a", d: "M70 58 92 48q8 8 16 0l22 10 30 28-17 21-15-10v60H72V97l-15 10-17-21Z" },
-  { name: "Pleat skirt", price: 110, bg: "#dccbc6", fg: "#7a4338", d: "M74 50h52l8 14 22 112H44L66 64Z" },
+  { name: "Column coat", price: 240, bg: "#e9e9ec", fg: "#2b2c33", d: "M78 40 100 32l22 8 26 22-10 40-14-5v83H76V97l-14 5-10-40Z" },
+  { name: "Rib jumper", price: 95, bg: "#f9d9b8", fg: "#8a3c05", d: "M70 58 92 48q8 8 16 0l22 10 30 28-17 21-15-10v60H72V97l-15 10-17-21Z" },
+  { name: "Pleat skirt", price: 110, bg: "#d9dade", fg: "#5a5d69", d: "M74 50h52l8 14 22 112H44L66 64Z" },
 ];
 export function StoreMock() {
   const [i, setI] = useState(0);
@@ -105,20 +105,20 @@ export function AssistantMock() {
     timer.current = window.setTimeout(() => setTyping(false), 900);
   };
   return (
-    <div className="flex h-full flex-col bg-[#eef0ff]">
-      <div className="flex items-center gap-3 bg-violet px-5 py-4 text-white"><span className="grid size-9 place-items-center rounded-full bg-white font-display text-lg font-semibold text-violet">R</span><div><p className="font-semibold">Relay</p><p className="text-[0.82rem] text-white/85">Answers from your documents</p></div></div>
+    <div className="flex h-full flex-col bg-[#efeff1]">
+      <div className="flex items-center gap-3 bg-orange px-5 py-4 text-ink"><span className="grid size-9 place-items-center rounded-full bg-white font-display text-lg font-semibold text-ink">R</span><div><p className="font-semibold">Relay</p><p className="text-[0.82rem] text-ink">Answers from your documents</p></div></div>
       <div ref={box} data-lenis-prevent-wheel aria-live="polite" className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4 sm:p-6">
         {log.map((i, k) => (
           <div key={k} className="space-y-3">
             <p className="ml-auto w-fit max-w-[80%] rounded-2xl rounded-br-md bg-ink px-4 py-3 text-white">{qa[i].q}</p>
-            {typing && k === log.length - 1 ? <p className="w-fit rounded-2xl rounded-bl-md bg-white px-4 py-3 text-ink-muted">Checking documents…</p> : (
-              <div className="w-fit max-w-[85%] rounded-2xl rounded-bl-md bg-white px-4 py-3"><p>{qa[i].a}</p><p className="mt-2 text-[0.82rem] font-medium text-violet">{qa[i].src}</p></div>
+            {typing && k === log.length - 1 ? <p className="w-fit rounded-2xl rounded-bl-md bg-white px-4 py-3 text-muted">Checking documents…</p> : (
+              <div className="w-fit max-w-[85%] rounded-2xl rounded-bl-md bg-white px-4 py-3"><p>{qa[i].a}</p><p className="mt-2 text-[0.82rem] font-medium text-ember">{qa[i].src}</p></div>
             )}
           </div>
         ))}
       </div>
       <div className="flex gap-2 overflow-x-auto bg-white p-3 sm:p-4">
-        {qa.map((x, i) => <button key={x.q} type="button" onClick={() => ask(i)} className="min-h-11 flex-none rounded-xl border border-black/15 px-4 hover:border-violet hover:text-violet">{x.q}</button>)}
+        {qa.map((x, i) => <button key={x.q} type="button" onClick={() => ask(i)} className="min-h-11 flex-none rounded-xl border border-black/15 px-4 hover:border-orange hover:text-ember">{x.q}</button>)}
       </div>
     </div>
   );
@@ -135,23 +135,23 @@ export function BookingMock() {
   const free = (i: number) => (i * 3 + day * 2 + who) % 4 !== 0;
   const pick = (fn: () => void) => { setDone(false); fn(); };
   return (
-    <div className="grid h-full bg-[#123c3a] text-white sm:grid-cols-[1fr_1.35fr]">
+    <div className="grid h-full bg-[#f6d3ae] text-ink sm:grid-cols-[1fr_1.35fr]">
       <div className="hidden flex-col justify-between p-7 sm:flex">
         <p className="font-serif text-2xl italic">Morningside</p>
-        <svg viewBox="0 0 200 170" className="w-full" aria-hidden><circle cx="100" cy="84" r="46" fill="#f3c98b" /><path d="M0 106q50-34 100 0t100 0v64H0Z" fill="#2a6f69" /><path d="M0 130q50-28 100 0t100 0v40H0Z" fill="#7fb8a9" /></svg>
+        <svg viewBox="0 0 200 170" className="w-full" aria-hidden><circle cx="100" cy="84" r="46" fill="#f58a2c" /><path d="M0 106q50-34 100 0t100 0v64H0Z" fill="#ffffff" /><path d="M0 130q50-28 100 0t100 0v40H0Z" fill="#dcdde2" /></svg>
         <p className="font-display text-2xl font-medium leading-tight">Feel better by the end of the week.</p>
       </div>
-      <div className="flex min-h-0 flex-col gap-4 overflow-y-auto bg-[#f7f5f0] p-4 text-ink sm:p-6" data-lenis-prevent-wheel>
+      <div className="flex min-h-0 flex-col gap-4 overflow-y-auto bg-paper p-4 text-ink sm:p-6" data-lenis-prevent-wheel>
         <div className="grid grid-cols-3 gap-2">
-          {people.map((p, i) => <button key={p.n} type="button" aria-pressed={who === i} onClick={() => pick(() => { setWho(i); setTime(null); })} className={`rounded-xl p-2.5 text-left sm:p-3 ${who === i ? "bg-[#123c3a] text-white" : "bg-white"}`}><span className="block text-[0.82rem] font-semibold sm:text-[0.9rem]">{p.n}</span><span className="text-[0.8rem] opacity-80">{p.w}</span></button>)}
+          {people.map((p, i) => <button key={p.n} type="button" aria-pressed={who === i} onClick={() => pick(() => { setWho(i); setTime(null); })} className={`rounded-xl p-2.5 text-left sm:p-3 ${who === i ? "bg-ink text-white" : "bg-white"}`}><span className="block text-[0.82rem] font-semibold sm:text-[0.9rem]">{p.n}</span><span className="text-[0.8rem] opacity-80">{p.w}</span></button>)}
         </div>
         <div className="grid grid-cols-5 gap-2">
-          {days.map((d, i) => <button key={d} type="button" aria-pressed={day === i} onClick={() => pick(() => { setDay(i); setTime(null); })} className={`min-h-11 rounded-xl font-medium ${day === i ? "bg-[#f3c98b]" : "bg-white"}`}>{d}</button>)}
+          {days.map((d, i) => <button key={d} type="button" aria-pressed={day === i} onClick={() => pick(() => { setDay(i); setTime(null); })} className={`min-h-11 rounded-xl font-medium ${day === i ? "bg-orange" : "bg-white"}`}>{d}</button>)}
         </div>
         <div className="grid grid-cols-4 gap-2">
-          {times.map((t, i) => <button key={t} type="button" disabled={!free(i)} aria-pressed={time === t} onClick={() => pick(() => setTime(t))} className={`min-h-11 rounded-xl tabular-nums disabled:cursor-default disabled:text-black/35 disabled:line-through ${time === t && free(i) ? "bg-[#123c3a] text-white" : "border border-black/10"}`}>{t}</button>)}
+          {times.map((t, i) => <button key={t} type="button" disabled={!free(i)} aria-pressed={time === t} onClick={() => pick(() => setTime(t))} className={`min-h-11 rounded-xl tabular-nums disabled:cursor-default disabled:text-black/35 disabled:line-through ${time === t && free(i) ? "bg-ink text-white" : "border border-black/10"}`}>{t}</button>)}
         </div>
-        <button type="button" disabled={!time} onClick={() => setDone(true)} className="mt-auto min-h-12 rounded-xl bg-[#123c3a] font-medium text-white disabled:opacity-50" aria-live="polite">{done ? `Booked for ${days[day]} at ${time}` : time ? `Book ${days[day]}, ${time}` : "Choose a time"}</button>
+        <button type="button" disabled={!time} onClick={() => setDone(true)} className="mt-auto min-h-12 rounded-xl bg-ink font-medium text-white disabled:opacity-50" aria-live="polite">{done ? `Booked for ${days[day]} at ${time}` : time ? `Book ${days[day]}, ${time}` : "Choose a time"}</button>
       </div>
     </div>
   );

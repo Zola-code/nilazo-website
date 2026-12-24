@@ -1,9 +1,15 @@
 import * as THREE from "three";
 import { brand } from "@/lib/brand";
+import { glyphs, type Glyph } from "@/lib/glyphs";
 
 /** Interface artwork for the 3D screens, drawn in code so there are no image downloads. */
 const HEAD = '"Space Grotesk Variable", "Space Grotesk", sans-serif';
 const BODY = '"Inter Variable", Inter, sans-serif';
+const O = brand.orange;
+const INK = "#33343a";
+const G1 = "#f4f4f6"; // panel wells
+const G2 = "#dfe0e4"; // quiet bars
+const G3 = "#b3b5bd"; // stronger bars
 
 type Ctx = CanvasRenderingContext2D;
 
@@ -13,11 +19,14 @@ export async function fontsReady() {
   await Promise.race([load, new Promise((r) => setTimeout(r, 1500))]).catch(() => {});
 }
 
-function make(w: number, h: number, draw: (c: Ctx) => void) {
+function make(w: number, h: number, draw: (c: Ctx) => void, bg = "#ffffff") {
   const el = document.createElement("canvas");
   el.width = w;
   el.height = h;
-  draw(el.getContext("2d")!);
+  const c = el.getContext("2d")!;
+  c.fillStyle = bg;
+  c.fillRect(0, 0, w, h);
+  draw(c);
   const t = new THREE.CanvasTexture(el);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 8;
@@ -29,106 +38,82 @@ const rr = (c: Ctx, x: number, y: number, w: number, h: number, r: number, fill:
   c.roundRect(x, y, w, h, r);
   c.fill();
 };
+const dot = (c: Ctx, x: number, y: number, r: number, fill: string) => {
+  c.fillStyle = fill;
+  c.beginPath();
+  c.arc(x, y, r, 0, 7);
+  c.fill();
+};
 const txt = (c: Ctx, s: string, x: number, y: number, size: number, fill: string, weight = 500, head = false) => {
   c.fillStyle = fill;
   c.font = `${weight} ${size}px ${head ? HEAD : BODY}`;
   c.fillText(s, x, y);
 };
-const bar = (c: Ctx, bg: string, dot: string) => {
-  c.fillStyle = bg;
-  c.fillRect(0, 0, 1024, 52);
-  [28, 54, 80].forEach((x, i) => {
-    c.fillStyle = i === 0 ? brand.violet : dot;
-    c.beginPath();
-    c.arc(x, 26, 8, 0, 7);
-    c.fill();
-  });
-};
+const dots = (c: Ctx) => [930, 958, 986].forEach((x, i) => dot(c, x, 34, 9, i === 1 ? G3 : O));
 
 export const siteTexture = () =>
   make(1024, 680, (c) => {
-    c.fillStyle = "#f1f0ee";
-    c.fillRect(0, 0, 1024, 680);
-    bar(c, "#ffffff", "#d3d4da");
-    rr(c, 330, 13, 364, 26, 13, "#eeeef2");
-    txt(c, "Studio Kaya", 56, 112, 26, "#14151a", 700, true);
-    ["Work", "Studio", "Journal"].forEach((s, i) => txt(c, s, 640 + i * 96, 110, 19, "#5b5d68"));
-    rr(c, 920, 84, 60, 38, 19, "#14151a");
-    txt(c, "Spaces that", 56, 256, 82, "#14151a", 600, true);
-    txt(c, "slow you down.", 56, 344, 82, "#14151a", 600, true);
-    rr(c, 56, 392, 176, 54, 27, brand.violet);
-    txt(c, "See projects", 86, 426, 20, "#ffffff", 600);
-    // An arch and sun illustration
-    rr(c, 650, 170, 318, 400, 20, "#d9d4f7");
+    dots(c);
+    txt(c, "Studio Kaya", 56, 92, 28, INK, 700, true);
+    [0, 1, 2].forEach((i) => rr(c, 560 + i * 96, 78, 66, 12, 6, G3));
+    txt(c, "Spaces that", 56, 240, 80, INK, 600, true);
+    txt(c, "slow you down.", 56, 326, 80, INK, 600, true);
+    rr(c, 56, 372, 190, 58, 29, O);
+    txt(c, "See projects", 90, 409, 20, "#241300", 600);
     c.save();
     c.beginPath();
-    c.roundRect(650, 170, 318, 400, 20);
+    c.roundRect(650, 140, 318, 420, 22);
     c.clip();
-    c.fillStyle = "#ffffff";
-    c.beginPath();
-    c.arc(880, 270, 46, 0, 7);
-    c.fill();
-    c.fillStyle = "#7f68ea";
-    c.beginPath();
-    c.roundRect(700, 330, 150, 300, [75, 75, 0, 0]);
-    c.fill();
-    c.fillStyle = "#4b36b0";
-    c.beginPath();
-    c.roundRect(738, 380, 76, 260, [38, 38, 0, 0]);
-    c.fill();
-    c.fillStyle = "#a897f4";
-    c.fillRect(850, 440, 140, 160);
+    c.fillStyle = "#e6e6ea";
+    c.fillRect(650, 140, 318, 420);
+    dot(c, 884, 240, 46, O);
+    rr(c, 700, 300, 150, 330, 75, "#c7c8cf");
+    rr(c, 738, 360, 76, 300, 38, "#7e8089");
+    c.fillStyle = "#d8d9de";
+    c.fillRect(850, 420, 140, 160);
     c.restore();
-    [56, 246, 436].forEach((x, i) => rr(c, x, 520, 170, 120, 14, ["#dcdce2", "#c7efF4", "#e6e2fb"][i]));
+    [56, 246, 436].forEach((x, i) => rr(c, x, 500, 170, 130, 16, i === 1 ? "#fbd9b9" : G2));
   });
 
 export const dashboardTexture = () =>
   make(1024, 680, (c) => {
-    c.fillStyle = "#15171c";
-    c.fillRect(0, 0, 1024, 680);
-    bar(c, "#1d2027", "#3a3d47");
-    c.fillStyle = "#1a1c22";
-    c.fillRect(0, 52, 190, 628);
-    ["Overview", "Orders", "Customers", "Reports", "Settings"].forEach((s, i) => {
-      if (!i) rr(c, 16, 84, 158, 44, 10, "#2b2650");
-      txt(c, s, 34, 113 + i * 56, 19, i ? "#8a8d98" : "#ffffff");
+    rr(c, 0, 0, 104, 680, 0, G1);
+    rr(c, 0, 0, 104, 120, 0, O);
+    dot(c, 52, 60, 24, "#ffffff");
+    [0, 1, 2, 3, 4].forEach((i) => rr(c, 30, 176 + i * 62, 44, 12, 6, G3));
+    txt(c, "Operations", 144, 84, 38, INK, 600, true);
+    dots(c);
+    ["Orders", "In progress", "Completed"].forEach((s, i) => {
+      rr(c, 144 + i * 284, 122, 262, 142, 18, G1);
+      dot(c, 176 + i * 284, 158, 11, i === 1 ? O : G3);
+      txt(c, s, 200 + i * 284, 165, 21, "#6b6d76");
+      rr(c, 168 + i * 284, 196, 190, 12, 6, G2);
+      rr(c, 168 + i * 284, 226, [130, 170, 90][i], 12, 6, O);
     });
-    txt(c, "Overview", 226, 118, 34, "#ffffff", 600, true);
-    ["Orders", "Response time", "Tasks automated"].forEach((s, i) => {
-      rr(c, 226 + i * 256, 148, 238, 112, 14, "#20232b");
-      txt(c, s, 246 + i * 256, 184, 17, "#9a9da8");
-      rr(c, 246 + i * 256, 208, [120, 90, 150][i], 18, 9, [brand.violet, brand.cyan, "#e8e9ee"][i]);
-    });
-    rr(c, 226, 280, 494, 360, 14, "#20232b");
-    const pts = [60, 90, 82, 130, 120, 176, 168, 220, 248];
-    const px = (i: number) => 256 + i * 54;
+    rr(c, 144, 292, 546, 344, 18, G1);
+    const pts = [60, 104, 92, 150, 132, 190, 178, 240];
     c.beginPath();
-    pts.forEach((v, i) => c[i ? "lineTo" : "moveTo"](px(i), 600 - v));
-    c.strokeStyle = brand.violet;
+    pts.forEach((v, i) => c[i ? "lineTo" : "moveTo"](184 + i * 66, 600 - v));
+    c.strokeStyle = O;
     c.lineWidth = 6;
     c.lineJoin = "round";
     c.stroke();
-    c.lineTo(px(8), 610);
-    c.lineTo(px(0), 610);
-    c.fillStyle = "rgba(120,86,255,.22)";
-    c.fill();
-    rr(c, 738, 280, 256, 360, 14, "#20232b");
-    c.lineWidth = 28;
-    [[0, 3.6, brand.violet], [3.75, 5.2, brand.cyan], [5.35, 6.13, "#e8e9ee"]].forEach(([a, b, col]) => {
+    pts.forEach((v, i) => dot(c, 184 + i * 66, 600 - v, 9, O));
+    rr(c, 712, 292, 262, 344, 18, G1);
+    c.lineWidth = 34;
+    ([[-1.57, 1.9, O], [2, 3.4, "#fbc896"], [3.5, 4.61, G3]] as const).forEach(([a, b, col]) => {
       c.beginPath();
-      c.arc(866, 410, 74, a as number, b as number);
-      c.strokeStyle = col as string;
+      c.arc(843, 420, 72, a, b);
+      c.strokeStyle = col;
       c.stroke();
     });
-    [0, 1, 2].forEach((i) => rr(c, 766, 530 + i * 32, [180, 140, 110][i], 12, 6, "#3a3d49"));
+    [0, 1, 2].forEach((i) => rr(c, 750, 546 + i * 28, [180, 140, 110][i], 11, 6, G2));
   });
 
 export const codeTexture = () =>
   make(1024, 680, (c) => {
-    c.fillStyle = "#14161b";
-    c.fillRect(0, 0, 1024, 680);
-    bar(c, "#1d2027", "#3a3d47");
-    const V = "#a48dff", C = brand.cyan, W = "#e9eaf0", M = "#71747f";
+    dots(c);
+    const V = brand.ember, C = "#d9700f", W = INK, M = "#9a9ca5";
     const lines: [number, [string, string][]][] = [
       [0, [["export async function ", V], ["fulfil", C], ["(order) {", W]]],
       [1, [["const ", V], ["stock = ", W], ["await ", V], ["inventory", C], [".check(order)", W]]],
@@ -142,12 +127,13 @@ export const codeTexture = () =>
       [1, [["])", W]]],
       [0, [["}", W]]],
     ];
-    c.font = "500 27px ui-monospace, Menlo, Consolas, monospace";
+    rr(c, 0, 0, 72, 680, 0, G1);
+    c.font = "600 27px ui-monospace, Menlo, Consolas, monospace";
     lines.forEach(([ind, parts], i) => {
-      const y = 116 + i * 50;
-      c.fillStyle = "#454852";
-      c.fillText(String(i + 1).padStart(2), 28, y);
-      let x = 92 + ind * 44;
+      const y = 112 + i * 50;
+      c.fillStyle = G3;
+      c.fillText(String(i + 1).padStart(2), 20, y);
+      let x = 100 + ind * 44;
       parts.forEach(([s, col]) => {
         c.fillStyle = col;
         c.fillText(s, x, y);
@@ -158,145 +144,100 @@ export const codeTexture = () =>
 
 export const chatTexture = () =>
   make(720, 860, (c) => {
-    c.fillStyle = "#17191f";
-    c.fillRect(0, 0, 720, 860);
-    rr(c, 40, 40, 60, 60, 30, brand.violet);
-    txt(c, "Assistant", 122, 82, 32, "#ffffff", 600, true);
-    rr(c, 200, 150, 480, 100, 28, "#2f3340");
-    txt(c, "Where is order 2041?", 236, 210, 28, "#ffffff");
-    rr(c, 40, 290, 540, 210, 28, brand.violet);
-    txt(c, "It left the depot this", 76, 350, 28, "#ffffff");
-    txt(c, "morning and arrives", 76, 392, 28, "#ffffff");
-    txt(c, "on Thursday.", 76, 434, 28, "#ffffff");
-    rr(c, 40, 530, 330, 92, 22, "#22252e");
-    txt(c, "Source: courier log", 70, 585, 23, "#a5a7b0");
-    rr(c, 40, 740, 640, 80, 40, "#22252e");
-    txt(c, "Ask anything", 80, 789, 25, "#7c7f8a");
-    rr(c, 612, 752, 56, 56, 28, brand.cyan);
+    dot(c, 70, 72, 30, O);
+    txt(c, "Assistant", 122, 84, 32, INK, 600, true);
+    rr(c, 200, 150, 480, 100, 28, "#e9e9ed");
+    txt(c, "Where is order 2041?", 236, 210, 28, INK);
+    rr(c, 40, 290, 540, 210, 28, O);
+    ["It left the depot this", "morning and arrives", "on Thursday."].forEach((s, i) => txt(c, s, 76, 350 + i * 42, 28, "#241300", 600));
+    rr(c, 40, 530, 330, 92, 22, G1);
+    txt(c, "Source: courier log", 70, 585, 23, "#6b6d76");
+    rr(c, 40, 740, 640, 80, 40, G1);
+    dot(c, 640, 780, 28, O);
   });
 
 export const shopTexture = () =>
   make(560, 1160, (c) => {
-    c.fillStyle = "#f3f2f0";
-    c.fillRect(0, 0, 560, 1160);
-    rr(c, 190, 22, 180, 36, 18, "#101114");
-    txt(c, "New season", 40, 146, 46, "#14151a", 600, true);
+    rr(c, 190, 22, 180, 36, 18, "#2a2b30");
+    txt(c, "New season", 40, 146, 46, INK, 600, true);
     ["All", "Bags", "Knitwear"].forEach((s, i) => {
-      rr(c, 40 + [0, 84, 188][i], 176, [70, 90, 136][i], 46, 23, i ? "#e2e2e7" : "#14151a");
-      txt(c, s, 60 + [0, 84, 188][i], 206, 20, i ? "#4c4e59" : "#ffffff");
+      rr(c, 40 + [0, 84, 188][i], 176, [70, 90, 136][i], 46, 23, i ? "#e9e9ed" : O);
+      txt(c, s, 60 + [0, 84, 188][i], 206, 20, i ? "#4c4e59" : "#241300", 600);
     });
     const tile = (x: number, y: number, h: number, bg: string, art: () => void, name: string) => {
       rr(c, x, y, 230, h, 24, bg);
       art();
-      txt(c, name, x + 4, y + h + 34, 21, "#14151a", 600);
-      rr(c, x + 4, y + h + 48, 76, 12, 6, "#c4c5cd");
+      txt(c, name, x + 4, y + h + 34, 21, INK, 600);
+      rr(c, x + 4, y + h + 48, 76, 12, 6, G3);
     };
-    tile(40, 250, 300, "#dcd6fb", () => {
-      rr(c, 95, 360, 120, 130, 18, brand.violet);
+    tile(40, 250, 300, "#fde3cb", () => {
+      rr(c, 95, 360, 120, 130, 18, O);
       c.lineWidth = 12;
-      c.strokeStyle = "#4b36b0";
+      c.strokeStyle = brand.ember;
       c.beginPath();
       c.arc(155, 362, 34, Math.PI, 0);
       c.stroke();
     }, "Day bag");
-    tile(290, 250, 220, "#d3f0f4", () => {
-      c.fillStyle = "#2b2d36";
-      c.beginPath();
-      c.arc(405, 360, 58, 0, 7);
-      c.fill();
-      c.fillStyle = "#d3f0f4";
-      c.beginPath();
-      c.arc(405, 360, 26, 0, 7);
-      c.fill();
+    tile(290, 250, 220, "#e9e9ed", () => {
+      dot(c, 405, 360, 58, "#4a4b52");
+      dot(c, 405, 360, 26, "#e9e9ed");
     }, "Ring speaker");
-    tile(290, 560, 300, "#e4e4e9", () => {
-      c.fillStyle = "#8b8e9b";
+    tile(290, 560, 300, "#ececf0", () => {
+      c.fillStyle = "#94969f";
       c.beginPath();
-      c.moveTo(345, 640);
-      c.lineTo(385, 618);
-      c.quadraticCurveTo(405, 640, 425, 618);
-      c.lineTo(465, 640);
-      c.lineTo(488, 720);
-      c.lineTo(456, 730);
-      c.lineTo(452, 820);
-      c.lineTo(358, 820);
-      c.lineTo(354, 730);
-      c.lineTo(322, 720);
+      ([[345, 640], [385, 618], [405, 632], [425, 618], [465, 640], [488, 720], [456, 730], [452, 820], [358, 820], [354, 730], [322, 720]] as const).forEach(([x, y], i) => c[i ? "lineTo" : "moveTo"](x, y));
       c.fill();
     }, "Knit jumper");
     tile(40, 640, 220, "#ececf0", () => {
-      rr(c, 86, 744, 140, 44, 22, "#14151a");
-      rr(c, 86, 700, 90, 60, 26, brand.cyan);
+      rr(c, 86, 744, 140, 44, 22, "#4a4b52");
+      rr(c, 86, 700, 90, 60, 26, O);
     }, "Trail shoe");
-    rr(c, 40, 1040, 480, 80, 40, "#14151a");
+    rr(c, 40, 1040, 480, 80, 40, "#2a2b30");
     txt(c, "View bag", 224, 1090, 27, "#ffffff", 600);
   });
 
 export const chartTexture = () =>
   make(1024, 680, (c) => {
-    c.fillStyle = "#17191f";
-    c.fillRect(0, 0, 1024, 680);
-    txt(c, "Reach by channel", 56, 92, 40, "#ffffff", 600, true);
+    dots(c);
+    txt(c, "Reach by channel", 56, 100, 42, INK, 600, true);
     ["Search", "Social", "Email", "Referral", "Paid"].forEach((s, i) => {
-      const w = [760, 620, 470, 380, 290][i];
-      txt(c, s, 56, 182 + i * 96, 24, "#a5a7b0");
-      rr(c, 190, 158 + i * 96, 780, 34, 17, "#23262f");
-      rr(c, 190, 158 + i * 96, w, 34, 17, i === 0 ? brand.violet : i === 1 ? brand.cyan : "#5d6170");
+      txt(c, s, 56, 192 + i * 96, 26, "#6b6d76");
+      rr(c, 200, 164 + i * 96, 770, 38, 19, G1);
+      rr(c, 200, 164 + i * 96, [750, 610, 460, 370, 280][i], 38, 19, i === 0 ? O : i === 1 ? "#fbb877" : G3);
     });
   });
 
-export const glyphTexture = (kind: "bag" | "heart" | "check" | "bolt", bg: string, fg: string) =>
+export const glyphTexture = (kind: Glyph, bg = "#ffffff", fg: string = brand.orange) =>
   make(256, 256, (c) => {
-    c.fillStyle = bg;
-    c.fillRect(0, 0, 256, 256);
-    c.strokeStyle = c.fillStyle = fg;
-    c.lineWidth = 18;
+    c.translate(53, 53);
+    c.scale(6.25, 6.25);
+    c.strokeStyle = fg;
+    c.lineWidth = 1.900;
     c.lineCap = c.lineJoin = "round";
-    c.beginPath();
-    if (kind === "bag") {
-      c.roundRect(68, 100, 120, 104, 14);
-      c.moveTo(96, 100);
-      c.arc(128, 96, 32, Math.PI, 0);
-      c.stroke();
-    } else if (kind === "check") {
-      c.moveTo(72, 134);
-      c.lineTo(112, 174);
-      c.lineTo(188, 88);
-      c.stroke();
-    } else if (kind === "bolt") {
-      c.moveTo(142, 52);
-      c.lineTo(84, 142);
-      c.lineTo(124, 142);
-      c.lineTo(112, 206);
-      c.lineTo(174, 112);
-      c.lineTo(132, 112);
-      c.closePath();
-      c.fill();
-    } else {
-      c.moveTo(128, 196);
-      c.bezierCurveTo(28, 128, 72, 52, 128, 100);
-      c.bezierCurveTo(184, 52, 228, 128, 128, 196);
-      c.fill();
-    }
-  });
+    c.stroke(new Path2D(glyphs[kind]));
+  }, bg);
 
-/** Soft round sprite for particles. */
-export const dotTexture = () =>
-  make(64, 64, (c) => {
-    const g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
-    g.addColorStop(0, "rgba(255,255,255,1)");
-    g.addColorStop(0.35, "rgba(255,255,255,.55)");
-    g.addColorStop(1, "rgba(255,255,255,0)");
-    c.fillStyle = g;
-    c.fillRect(0, 0, 64, 64);
-  });
-
-export const shadowTexture = () =>
+const radial = (stops: [number, string][]) =>
   make(256, 256, (c) => {
+    c.clearRect(0, 0, 256, 256);
     const g = c.createRadialGradient(128, 128, 0, 128, 128, 128);
-    g.addColorStop(0, "rgba(0,0,0,.6)");
-    g.addColorStop(0.5, "rgba(0,0,0,.22)");
-    g.addColorStop(1, "rgba(0,0,0,0)");
+    stops.forEach(([o, s]) => g.addColorStop(o, s));
     c.fillStyle = g;
     c.fillRect(0, 0, 256, 256);
   });
+export const haloTexture = () => radial([[0, "rgba(245,138,44,.75)"], [0.45, "rgba(250,160,80,.32)"], [1, "rgba(250,160,80,0)"]]);
+export const dotTexture = () => radial([[0, "rgba(255,255,255,1)"], [0.35, "rgba(255,255,255,.55)"], [1, "rgba(255,255,255,0)"]]);
+/** Falls off across a ribbon's width, for the light an orange line throws on the floor. */
+export const beamTexture = () =>
+  make(64, 4, (c) => {
+    c.clearRect(0, 0, 64, 4);
+    const g = c.createLinearGradient(0, 0, 64, 0);
+    ([[0, 0], [0.3, 0.16], [0.5, 0.62], [0.7, 0.16], [1, 0]] as const).forEach(([o, a]) => g.addColorStop(o, `rgba(247,146,56,${a})`));
+    c.fillStyle = g;
+    c.fillRect(0, 0, 64, 4);
+  });
+/** Rows of windows for city buildings. */
+export const windowsTexture = (cols: number, rows: number) =>
+  make(cols * 32, rows * 32, (c) => {
+    for (let x = 0; x < cols; x++) for (let y = 0; y < rows; y++) rr(c, x * 32 + 9, y * 32 + 8, 14, 16, 1, (x * 7 + y * 5) % 11 === 0 ? "#f6dcc2" : "#7a8eac");
+  }, "#c6d3e6");

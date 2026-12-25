@@ -69,7 +69,7 @@ export function EnquiryForm() {
         {state === "sent" ? (
           <motion.div key="done" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex min-h-[30rem] flex-col items-start justify-center">
             <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden><rect width="72" height="72" rx="20" fill="var(--b-orange)" /><path d="m22 37 10 10 19-22" fill="none" stroke="var(--b-ink)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            <h3 ref={done} tabIndex={-1} className="mt-8 text-4xl outline-none md:text-5xl">Your enquiry is in.</h3>
+            <h3 ref={done} tabIndex={-1} className="mt-8 text-2xl outline-none md:text-xl">Your enquiry is in.</h3>
             <p className="lead mt-4 max-w-md text-muted">Thank you. We&apos;ll read it properly and reply to the email address you gave us.</p>
             <button type="button" className="btn btn-ghost mt-8" onClick={() => { setState("idle"); opened.current = Date.now(); }}>Send another enquiry</button>
           </motion.div>
@@ -115,7 +115,7 @@ const aria = (k: EnquiryField, error: string | undefined, required: boolean) => 
 function Field({ k, label, error, optional, children }: { k: string; label: string; error?: string; optional?: boolean; children: React.ReactNode }) {
   return (
     <div>
-      <label htmlFor={`f-${k}`} className="mb-2 block text-[0.95rem] font-medium">{label}{optional && <span className="font-normal text-muted"> (optional)</span>}</label>
+      <label htmlFor={`f-${k}`} className="mb-2 block text-[0.85rem] font-medium">{label}{optional && <span className="font-normal text-muted"> (optional)</span>}</label>
       {children}
       {error && <p id={`e-${k}`} className="mt-1.5 text-sm text-[#a3231c]">{error}</p>}
     </div>

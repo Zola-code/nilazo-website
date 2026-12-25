@@ -32,7 +32,7 @@ export function Capabilities() {
             return (
               <li key={c.label} className="relative flex items-center gap-6 lg:flex-col lg:gap-7 lg:text-center">
                 <span className={`tile-sm grid size-20 flex-none place-items-center transition-colors duration-500 lg:size-[7.2rem] lg:!rounded-[1.7rem] ${on ? "text-ember" : "text-silver"}`}><GlyphIcon name={c.icon} size={44} /></span>
-                <span className={`font-display text-2xl font-medium leading-tight tracking-tight transition-colors duration-500 lg:max-w-[9ch] lg:text-[1.55rem] ${on ? "text-ink" : "text-muted"}`}>{c.label}</span>
+                <span className={`font-display text-lg font-medium leading-tight transition-colors duration-500 lg:max-w-[9ch] lg:text-[1.05rem] ${on ? "text-ink" : "text-muted"}`}>{c.label}</span>
               </li>
             );
           })}

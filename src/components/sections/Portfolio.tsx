@@ -18,13 +18,13 @@ export function Portfolio({ projects }: { projects: Project[] }) {
             <li key={p.slug} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
               <div className={`min-w-0 lg:col-span-8 ${i % 2 ? "lg:order-2" : ""}`}><ProjectPreview project={p} flip={i % 2 === 1} /></div>
               <div className="lg:col-span-4">
-                <p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.95rem] text-muted">
+                <p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.85rem] text-muted">
                   {p.industry}
                   {p.demo && <span className="rounded-md bg-orange px-2.5 py-0.5 text-sm font-medium text-ink">Demonstration project</span>}
                 </p>
-                <h3 className="mt-4 text-[clamp(2.2rem,3.6vw,3.5rem)]">{p.title}</h3>
+                <h3 className="mt-4 text-[clamp(1.41rem,2.45vw,2.38rem)]">{p.title}</h3>
                 <p className="mt-4 text-muted">{p.summary}</p>
-                <dl className="mt-7 text-[0.95rem]">
+                <dl className="mt-7 text-[0.85rem]">
                   <div className="border-t border-line py-3"><dt className="text-sm text-muted">Services delivered</dt><dd>{p.services.join(", ")}</dd></div>
                   <div className="border-t border-line py-3"><dt className="text-sm text-muted">Technology used</dt><dd>{p.technology.join(", ")}</dd></div>
                 </dl>

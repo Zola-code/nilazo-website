@@ -3,8 +3,8 @@ import { brand } from "@/lib/brand";
 import { glyphs, type Glyph } from "@/lib/glyphs";
 
 /** Interface artwork for the 3D screens, drawn in code so there are no image downloads. */
-const HEAD = '"Space Grotesk Variable", "Space Grotesk", sans-serif';
-const BODY = '"Inter Variable", Inter, sans-serif';
+const HEAD = '"Nilazo Display", Unbounded, sans-serif';
+const BODY = 'Unbounded, sans-serif';
 const O = brand.orange;
 const INK = "#33343a";
 const G1 = "#f4f4f6"; // panel wells
@@ -46,7 +46,7 @@ const dot = (c: Ctx, x: number, y: number, r: number, fill: string) => {
 };
 const txt = (c: Ctx, s: string, x: number, y: number, size: number, fill: string, weight = 500, head = false) => {
   c.fillStyle = fill;
-  c.font = `${weight} ${size}px ${head ? HEAD : BODY}`;
+  c.font = `${Math.min(weight, 500)} ${size * 0.78}px ${head ? HEAD : BODY}`;
   c.fillText(s, x, y);
 };
 const dots = (c: Ctx) => [930, 958, 986].forEach((x, i) => dot(c, x, 34, 9, i === 1 ? G3 : O));

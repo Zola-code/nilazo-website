@@ -17,7 +17,7 @@ export function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden bg-sky pt-24 md:pt-36 lg:pb-44">
       <div className="wrap relative z-10 grid gap-x-14 gap-y-10 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <Headline id="contact-title" text="Your Next Big Idea Starts Here." className="!text-[clamp(2.7rem,6.4vw,6.2rem)]" />
+          <Headline id="contact-title" text="Your Next Big Idea Starts Here." className="!text-[clamp(1.73rem,4.35vw,4.22rem)]" />
           <p className="lead mt-6 max-w-md text-ink/85">Tell us what you&apos;re building. Let&apos;s turn your vision into a powerful digital solution.</p>
           {ways.length > 0 && (
             <ul className="mt-8 flex flex-wrap gap-3">

@@ -46,7 +46,7 @@ export function About() {
               return (
                 <li key={p.title} className="border-t border-line py-6 last:border-b lg:py-8">
                   <p className={`mb-1 text-sm transition-colors duration-500 ${on ? "text-ember" : "text-muted"}`}>{p.stage}</p>
-                  <h3 className={`font-display text-[clamp(1.7rem,2.6vw,2.5rem)] transition-colors duration-500 ${on ? "text-ink" : "text-ink/65"}`}>{p.title}</h3>
+                  <h3 className={`font-display text-[clamp(1.09rem,1.77vw,1.7rem)] transition-colors duration-500 ${on ? "text-ink" : "text-ink/65"}`}>{p.title}</h3>
                   <p className={`mt-2 max-w-sm transition-colors duration-500 ${on ? "text-muted" : "text-muted"}`}>{p.text}</p>
                 </li>
               );

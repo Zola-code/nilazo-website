@@ -3,7 +3,7 @@ export const metadata: Metadata = { title: "Terms and Conditions", alternates: {
 export default function Terms() {
   return (
     <article className="wrap prose-legal max-w-3xl! pb-24 pt-36 md:pt-48">
-      <h1 className="text-[clamp(2.6rem,6vw,4.5rem)]">Terms and Conditions</h1>
+      <h1 className="text-[clamp(1.66rem,4.08vw,3.06rem)]">Terms and Conditions</h1>
       <p className="mt-6">Last updated 24 December 2026. These terms cover your use of this website. Project work is covered by a separate written agreement.</p>
       <h2>Using this website</h2>
       <p>You may browse this website and contact us about our services. Please do not misuse it, for example by attempting to disrupt it, gain unauthorised access or send unlawful content.</p>

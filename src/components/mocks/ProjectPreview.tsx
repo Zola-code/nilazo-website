@@ -29,9 +29,9 @@ export function ProjectPreview({ project, flip = false, flat = false }: { projec
       <div ref={card} className="overflow-hidden rounded-2xl bg-white text-ink shadow-[0_50px_90px_-30px_rgba(45,45,58,.45)] transition-transform duration-500 ease-out [color-scheme:light] max-lg:!transform-none" style={{ transform: rest }}>
         <div className="flex h-10 items-center gap-1.5 border-b border-line bg-[#f4f4f6] px-4">
           <span className="size-2.5 rounded-full bg-orange" /><span className="size-2.5 rounded-full bg-black/15" /><span className="size-2.5 rounded-full bg-black/15" />
-          <span className="mx-auto rounded-md bg-white px-6 py-0.5 text-[0.8rem] text-muted">{mock?.host ?? project.title}</span>
+          <span className="mx-auto rounded-md bg-white px-6 py-0.5 text-[0.71rem] text-muted">{mock?.host ?? project.title}</span>
         </div>
-        <div className="relative h-[27rem] overflow-hidden bg-white text-[0.9rem] leading-snug sm:h-[30rem] xl:h-[33rem]">
+        <div className="relative h-[27rem] overflow-hidden bg-white text-[0.8rem] leading-snug sm:h-[30rem] xl:h-[33rem]">
           {View ? <View /> : project.imageUrl ? (
             <picture>
               {project.imageSmall && <source media="(max-width: 640px)" srcSet={asset(project.imageSmall)} />}

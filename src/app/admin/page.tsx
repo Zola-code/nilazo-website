@@ -16,7 +16,7 @@ export default async function Admin() {
   return (
     <main>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-4xl">Nilazo admin</h1>
+        <h1 className="text-2xl">Nilazo admin</h1>
         <div className="flex gap-3"><Link className="btn btn-ghost" href="/">View site</Link><form action={logout}><button className="btn btn-ghost">Sign out</button></form></div>
       </div>
       <section className="mt-14">
@@ -35,7 +35,7 @@ export default async function Admin() {
           {enquiries.rows.map((e) => (
             <li key={e.id} className="rounded-2xl bg-card p-5">
               <details>
-                <summary className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1"><span className="text-lg">{e.name}{e.business && <span className="text-muted">, {e.business}</span>}</span><span className="text-[0.95rem] text-muted">{e.handled ? "Handled" : "New"}, {e.service}, {e.created_at.toISOString().slice(0, 16).replace("T", " ")} UTC</span></summary>
+                <summary className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1"><span className="text-lg">{e.name}{e.business && <span className="text-muted">, {e.business}</span>}</span><span className="text-[0.85rem] text-muted">{e.handled ? "Handled" : "New"}, {e.service}, {e.created_at.toISOString().slice(0, 16).replace("T", " ")} UTC</span></summary>
                 <p className="mt-4 whitespace-pre-wrap">{e.message}</p>
                 <p className="mt-4 text-muted"><a className="text-ink underline" href={`mailto:${encodeURIComponent(e.email).replace("%40", "@")}`}>{e.email}</a>{[e.phone, e.budget && `Budget: ${e.budget}`, e.engagement].filter(Boolean).map((x) => `, ${x}`)}</p>
                 <form action={setHandled} className="mt-4"><input type="hidden" name="id" value={e.id} /><input type="hidden" name="handled" value={e.handled ? "0" : "1"} /><button className="btn btn-ghost">{e.handled ? "Mark as new" : "Mark as handled"}</button></form>

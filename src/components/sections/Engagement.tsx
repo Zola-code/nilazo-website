@@ -16,7 +16,7 @@ export function Engagement() {
             const mid = i === 1;
             return (
               <li key={e.name} className={`tile relative flex flex-col p-7 md:p-10 ${mid ? "lg:-my-5 lg:py-16" : ""}`}>
-                <h3 className="text-4xl md:text-5xl">{e.name}</h3>
+                <h3 className="text-2xl md:text-xl">{e.name}</h3>
                 <p className={`mt-5 min-h-[5em] text-muted`}>{e.for}</p>
                 <ul className="mb-10 mt-6">
                   {e.fits.map((f) => <li key={f} className={`border-t py-3 border-line`}>{f}</li>)}

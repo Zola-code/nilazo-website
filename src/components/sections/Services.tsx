@@ -39,13 +39,13 @@ function Card({ s, wide }: { s: Service; wide: boolean }) {
       <StageModel load={load[s.id]} poster={`service-${s.id}`} hoverTarget={ref} className="aspect-[900/600] w-full lg:aspect-auto lg:min-h-[25rem] lg:flex-1" />
       <div className="flex flex-col p-6 max-lg:flex-1 pt-2 md:p-9 md:pt-3">
         <p className="text-sm text-muted">Service {s.number}</p>
-        <h3 className="mt-2 text-[clamp(1.7rem,2.6vw,2.4rem)]">{s.title}</h3>
+        <h3 className="mt-2 text-[clamp(1.09rem,1.77vw,1.63rem)]">{s.title}</h3>
         <p className="mt-4 max-w-xl text-muted">{s.description}</p>
-        <ul className={`mt-7 grid gap-x-8 text-[0.97rem] ${wide ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"}`}>
+        <ul className={`mt-7 grid gap-x-8 text-[0.86rem] ${wide ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"}`}>
           {s.includes.map((x) => <li key={x} className="border-t border-line py-2.5 text-ink">{x}</li>)}
         </ul>
         <div className="mt-auto flex flex-wrap items-end justify-between gap-5 pt-8">
-          <p className="text-[0.95rem]"><span className="block text-sm text-muted">Business model</span>{s.model}</p>
+          <p className="text-[0.85rem]"><span className="block text-sm text-muted">Business model</span>{s.model}</p>
           <Link href="/#contact" onClick={() => { prefill({ service: s.formValue }); track("Service CTA", { service: s.title }); }} className="btn btn-ghost !shadow-none !bg-paper group-hover:!bg-orange">
             Discuss {s.short === "AI systems" ? s.short : s.short.toLowerCase()} <Arrow />
           </Link>

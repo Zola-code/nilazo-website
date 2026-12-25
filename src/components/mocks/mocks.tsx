@@ -25,7 +25,7 @@ export function LogisticsMock() {
       <div className="relative bg-[#dcdce2]">
         <StageModel load={yardScene} poster="yard" className="size-full" />
         <div className="absolute left-3 top-3 flex gap-1.5 sm:left-5 sm:top-5">
-          {["All depots", "Harbour", "Inland"].map((d) => <button key={d} type="button" aria-pressed={d === depot} onClick={() => setDepot(d)} className={`min-h-9 rounded-lg px-3 text-[0.82rem] font-medium ${d === depot ? "bg-ink text-white" : "bg-white hover:bg-white/70"}`}>{d}</button>)}
+          {["All depots", "Harbour", "Inland"].map((d) => <button key={d} type="button" aria-pressed={d === depot} onClick={() => setDepot(d)} className={`min-h-9 rounded-lg px-3 text-[0.73rem] font-medium ${d === depot ? "bg-ink text-white" : "bg-white hover:bg-white/70"}`}>{d}</button>)}
         </div>
         <p className="absolute bottom-5 left-5 hidden font-display text-xl font-medium sm:block">Yard, live</p>
       </div>
@@ -38,8 +38,8 @@ export function LogisticsMock() {
               <li key={l.id} className="border-t border-black/10 py-2.5">
                 <div className="flex justify-between gap-2"><span className="font-semibold">{l.id}</span><span className={flag ? "font-medium text-[#b3261e]" : "text-muted"}>{l.state}</span></div>
                 <div className="flex items-center justify-between gap-2 text-muted"><span>{l.what}</span>
-                  {flag && <button type="button" onClick={() => setSeen([...seen, l.id])} className="min-h-8 rounded-md bg-orange px-2.5 text-[0.8rem] font-medium text-ink">Notify client</button>}
-                  {l.state === "Delayed" && !flag && <span className="text-[0.82rem] text-ember">Client notified</span>}
+                  {flag && <button type="button" onClick={() => setSeen([...seen, l.id])} className="min-h-8 rounded-md bg-orange px-2.5 text-[0.71rem] font-medium text-ink">Notify client</button>}
+                  {l.state === "Delayed" && !flag && <span className="text-[0.73rem] text-ember">Client notified</span>}
                 </div>
               </li>
             );
@@ -62,7 +62,7 @@ export function StoreMock() {
   return (
     <div className="flex h-full flex-col transition-colors duration-700" style={{ background: g.bg, color: g.fg }}>
       <div className="flex items-center justify-between px-5 py-4 sm:px-8">
-        <span className="font-serif text-2xl italic">Sable &amp; Thread</span>
+        <span className="font-display text-lg">Sable &amp; Thread</span>
         <span aria-live="polite" className="font-medium">Bag ({bag.length}){bag.length > 0 && `, $${bag.reduce((a, b) => a + goods[b].price, 0)}`}</span>
       </div>
       <div className="relative min-h-0 flex-1">
@@ -76,7 +76,7 @@ export function StoreMock() {
         </svg>
       </div>
       <div className="flex flex-wrap items-end justify-between gap-3 px-5 pb-5 sm:px-8 sm:pb-7">
-        <div><p className="font-display text-3xl font-medium tracking-tight sm:text-5xl">{g.name}</p><p className="mt-1 text-base">${g.price}</p></div>
+        <div><p className="font-display text-xl font-medium sm:text-3xl">{g.name}</p><p className="mt-1 text-base">${g.price}</p></div>
         <div className="flex gap-2">
           {goods.map((x, j) => <button key={x.name} type="button" aria-label={`Show ${x.name}`} aria-pressed={i === j} onClick={() => setI(j)} className="size-11 rounded-full border-2 transition-transform hover:scale-105" style={{ background: x.fg, borderColor: i === j ? "#fff" : "transparent" }} />)}
           <button type="button" onClick={() => setBag([...bag, i])} className="min-h-11 rounded-full px-5 font-medium text-white" style={{ background: g.fg }}>Add to bag</button>
@@ -106,13 +106,13 @@ export function AssistantMock() {
   };
   return (
     <div className="flex h-full flex-col bg-[#efeff1]">
-      <div className="flex items-center gap-3 bg-orange px-5 py-4 text-ink"><span className="grid size-9 place-items-center rounded-full bg-white font-display text-lg font-semibold text-ink">R</span><div><p className="font-semibold">Relay</p><p className="text-[0.82rem] text-ink">Answers from your documents</p></div></div>
+      <div className="flex items-center gap-3 bg-orange px-5 py-4 text-ink"><span className="grid size-9 place-items-center rounded-full bg-white font-display text-lg font-semibold text-ink">R</span><div><p className="font-semibold">Relay</p><p className="text-[0.73rem] text-ink">Answers from your documents</p></div></div>
       <div ref={box} data-lenis-prevent-wheel aria-live="polite" className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4 sm:p-6">
         {log.map((i, k) => (
           <div key={k} className="space-y-3">
             <p className="ml-auto w-fit max-w-[80%] rounded-2xl rounded-br-md bg-ink px-4 py-3 text-white">{qa[i].q}</p>
             {typing && k === log.length - 1 ? <p className="w-fit rounded-2xl rounded-bl-md bg-white px-4 py-3 text-muted">Checking documents…</p> : (
-              <div className="w-fit max-w-[85%] rounded-2xl rounded-bl-md bg-white px-4 py-3"><p>{qa[i].a}</p><p className="mt-2 text-[0.82rem] font-medium text-ember">{qa[i].src}</p></div>
+              <div className="w-fit max-w-[85%] rounded-2xl rounded-bl-md bg-white px-4 py-3"><p>{qa[i].a}</p><p className="mt-2 text-[0.73rem] font-medium text-ember">{qa[i].src}</p></div>
             )}
           </div>
         ))}
@@ -137,13 +137,13 @@ export function BookingMock() {
   return (
     <div className="grid h-full bg-[#f6d3ae] text-ink sm:grid-cols-[1fr_1.35fr]">
       <div className="hidden flex-col justify-between p-7 sm:flex">
-        <p className="font-serif text-2xl italic">Morningside</p>
+        <p className="font-display text-lg">Morningside</p>
         <svg viewBox="0 0 200 170" className="w-full" aria-hidden><circle cx="100" cy="84" r="46" fill="#f58a2c" /><path d="M0 106q50-34 100 0t100 0v64H0Z" fill="#ffffff" /><path d="M0 130q50-28 100 0t100 0v40H0Z" fill="#dcdde2" /></svg>
-        <p className="font-display text-2xl font-medium leading-tight">Feel better by the end of the week.</p>
+        <p className="font-display text-lg font-medium leading-tight">Feel better by the end of the week.</p>
       </div>
       <div className="flex min-h-0 flex-col gap-4 overflow-y-auto bg-paper p-4 text-ink sm:p-6" data-lenis-prevent-wheel>
         <div className="grid grid-cols-3 gap-2">
-          {people.map((p, i) => <button key={p.n} type="button" aria-pressed={who === i} onClick={() => pick(() => { setWho(i); setTime(null); })} className={`rounded-xl p-2.5 text-left sm:p-3 ${who === i ? "bg-ink text-white" : "bg-white"}`}><span className="block text-[0.82rem] font-semibold sm:text-[0.9rem]">{p.n}</span><span className="text-[0.8rem] opacity-80">{p.w}</span></button>)}
+          {people.map((p, i) => <button key={p.n} type="button" aria-pressed={who === i} onClick={() => pick(() => { setWho(i); setTime(null); })} className={`rounded-xl p-2.5 text-left sm:p-3 ${who === i ? "bg-ink text-white" : "bg-white"}`}><span className="block text-[0.73rem] font-semibold sm:text-[0.8rem]">{p.n}</span><span className="text-[0.71rem] opacity-80">{p.w}</span></button>)}
         </div>
         <div className="grid grid-cols-5 gap-2">
           {days.map((d, i) => <button key={d} type="button" aria-pressed={day === i} onClick={() => pick(() => { setDay(i); setTime(null); })} className={`min-h-11 rounded-xl font-medium ${day === i ? "bg-orange" : "bg-white"}`}>{d}</button>)}

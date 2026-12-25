@@ -52,11 +52,11 @@ export function Header() {
         <Link href="/#home" onClick={() => setOpen(false)} className="-m-2 rounded-lg p-2"><Logo height={40} /></Link>
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {nav.map((n) => (
-            <Link key={n.label} href={n.href} className="rounded-lg px-4 py-2.5 text-[0.95rem] text-muted transition-colors hover:text-ember">{n.label}</Link>
+            <Link key={n.label} href={n.href} className="rounded-lg px-4 py-2.5 text-[0.85rem] text-muted transition-colors hover:text-ember">{n.label}</Link>
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <Link href="/#contact" className="btn btn-primary !min-h-11 !px-5 !py-2 text-[0.95rem] max-sm:hidden">Start Your Project</Link>
+          <Link href="/#contact" className="btn btn-primary !min-h-11 !px-5 !py-2 text-[0.85rem] max-sm:hidden">Start Your Project</Link>
           <button ref={toggle} type="button" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)} className="relative -mr-2 grid size-12 place-items-center lg:hidden">
             <span className={`absolute h-0.5 w-6 bg-ink transition-transform duration-300 ${open ? "rotate-45" : "-translate-y-1"}`} />
             <span className={`absolute h-0.5 w-6 bg-ink transition-transform duration-300 ${open ? "-rotate-45" : "translate-y-1"}`} />
@@ -69,7 +69,7 @@ export function Header() {
             <nav aria-label="Mobile">
               {nav.map((n, i) => (
                 <motion.div key={n.label} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 + i * 0.05, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>
-                  <Link href={n.href} onClick={() => setOpen(false)} className="block border-b border-line py-4 font-display text-[2.1rem] leading-tight tracking-tight">{n.label}</Link>
+                  <Link href={n.href} onClick={() => setOpen(false)} className="block border-b border-line py-4 font-display text-[1.5rem] leading-tight">{n.label}</Link>
                 </motion.div>
               ))}
             </nav>

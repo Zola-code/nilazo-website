@@ -14,19 +14,19 @@ export function Footer() {
       <div className="wrap grid gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
           <Logo height={52} />
-          <p className="mt-7 max-w-xs font-serif text-3xl italic leading-tight">{site.tagline}</p>
+          <p className="mt-7 max-w-xs font-display text-xl leading-tight">{site.tagline}</p>
         </div>
         <nav aria-label="Footer" className="md:col-span-2">
-          <h2 className="mb-3 font-sans text-sm font-medium tracking-normal text-muted">Explore</h2>
+          <h2 className="mb-3 !font-sans text-sm font-medium normal-case text-muted">Explore</h2>
           <ul>{[{ label: "Home", href: "/#home" }, ...nav].map((n) => <li key={n.label}><Link href={n.href} className={link}>{n.label}</Link></li>)}</ul>
         </nav>
         <nav aria-label="Services" className="md:col-span-3">
-          <h2 className="mb-3 font-sans text-sm font-medium tracking-normal text-muted">Services</h2>
+          <h2 className="mb-3 !font-sans text-sm font-medium normal-case text-muted">Services</h2>
           <ul>{services.map((s) => <li key={s.id}><Link href={`/#service-${s.id}`} className={link}>{label[s.id] ?? s.title}</Link></li>)}</ul>
         </nav>
         {social.length > 0 && (
           <div className="md:col-span-2">
-            <h2 className="mb-3 font-sans text-sm font-medium tracking-normal text-muted">Follow</h2>
+            <h2 className="mb-3 !font-sans text-sm font-medium normal-case text-muted">Follow</h2>
             <ul>
               {social.map((s) => (
                 <li key={s.name}>
@@ -48,7 +48,7 @@ export function Footer() {
           <Link href="/terms" className="py-2 hover:text-ember">Terms and Conditions</Link>
         </p>
       </div>
-      <p aria-hidden className="mt-6 select-none whitespace-nowrap text-center font-display text-[25.5vw] font-semibold leading-[0.72] tracking-[-0.06em] text-[#e0e1e6]">NILAZO</p>
+      <p aria-hidden className="mt-6 select-none whitespace-nowrap text-center font-display text-[20.6vw] leading-[0.76] text-[#e0e1e6]">NILAZO</p>
     </footer>
   );
 }

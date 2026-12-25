@@ -23,7 +23,7 @@ export function Why() {
           <li aria-hidden className="wire absolute bottom-16 left-1/2 top-16 w-1 lg:top-40" />
           {reasons.map((r, i) => (
             <li key={r.title} className={`tile relative p-7 md:p-9 ${i % 2 ? "lg:ml-[18%]" : "lg:mr-[18%]"}`}>
-              <h3 className="text-[clamp(1.6rem,2.5vw,2.35rem)]">{r.title}</h3>
+              <h3 className="text-[clamp(1.02rem,1.7vw,1.6rem)]">{r.title}</h3>
               <p className="mt-3 max-w-md text-muted">{r.text}</p>
             </li>
           ))}

@@ -5,7 +5,7 @@ export default function Privacy() {
   const contact = site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <>the <a href="/#contact">enquiry form</a></>;
   return (
     <article className="wrap prose-legal max-w-3xl! pb-24 pt-36 md:pt-48">
-      <h1 className="text-[clamp(2.6rem,6vw,4.5rem)]">Privacy Policy</h1>
+      <h1 className="text-[clamp(1.66rem,4.08vw,3.06rem)]">Privacy Policy</h1>
       <p className="mt-6">Last updated 24 December 2026. This policy explains what Nilazo collects through this website, why, and the choices you have.</p>
       <h2>What we collect</h2>
       <ul>

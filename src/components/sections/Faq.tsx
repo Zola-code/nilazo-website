@@ -13,7 +13,7 @@ export function Faq() {
           {faqs.map((f, i) => (
             <li key={f.q} className="tile-sm px-5 md:px-7">
               <h3>
-                <button type="button" id={`q-${i}`} aria-expanded={open === i} aria-controls={`a-${i}`} onClick={() => setOpen(open === i ? null : i)} className="flex w-full items-center justify-between gap-6 py-5 text-left text-[1.2rem] tracking-tight md:py-6 md:text-2xl">
+                <button type="button" id={`q-${i}`} aria-expanded={open === i} aria-controls={`a-${i}`} onClick={() => setOpen(open === i ? null : i)} className="flex w-full items-center justify-between gap-6 py-5 text-left font-sans text-[1rem] md:py-6 md:text-[1.12rem]">
                   {f.q}
                   <span aria-hidden className={`relative size-5 flex-none transition-transform duration-500 ${open === i ? "rotate-180 text-ember" : ""}`}>
                     <span className="absolute left-0 top-1/2 h-0.5 w-full -translate-y-1/2 bg-current" />

@@ -50,9 +50,9 @@ export function Process() {
             <li key={s.title} className={`tile relative p-7 transition-transform duration-700 ease-[var(--ease-out-soft)] md:p-9 lg:flex lg:h-[min(24rem,46vh)] lg:w-[27rem] lg:flex-col lg:motion-reduce:h-auto lg:motion-reduce:w-auto ${i === step ? "lg:-translate-y-4" : ""}`}>
               <div className="flex items-center justify-between">
                 <span className={`grid size-16 place-items-center rounded-2xl transition-colors duration-500 ${i <= step ? "bg-orange text-ink" : "bg-paper text-muted"}`}><GlyphIcon name={s.icon} size={34} /></span>
-                <span className="text-[0.95rem] font-medium text-muted">Step {String(i + 1).padStart(2, "0")}</span>
+                <span className="text-[0.85rem] font-medium text-muted">Step {String(i + 1).padStart(2, "0")}</span>
               </div>
-              <h3 className="mt-7 text-[clamp(2.4rem,4vw,3.6rem)] lg:mt-auto">{s.title}</h3>
+              <h3 className="mt-7 text-[clamp(1.54rem,2.72vw,2.45rem)] lg:mt-auto">{s.title}</h3>
               <p className="mt-3 text-muted">{s.text}</p>
             </li>
           ))}
@@ -60,7 +60,7 @@ export function Process() {
       </div>
       <div className="wrap hidden grid-cols-6 lg:grid lg:motion-reduce:hidden">
         {processSteps.map((s, i) => (
-          <button key={s.title} type="button" onClick={() => go(i)} aria-current={i === step ? "step" : undefined} className={`border-t-2 py-3 text-left text-[0.95rem] transition-colors ${i === step ? "border-orange font-medium text-ink" : "border-line text-muted hover:text-ember"}`}>{s.title}</button>
+          <button key={s.title} type="button" onClick={() => go(i)} aria-current={i === step ? "step" : undefined} className={`border-t-2 py-3 text-left text-[0.85rem] transition-colors ${i === step ? "border-orange font-medium text-ink" : "border-line text-muted hover:text-ember"}`}>{s.title}</button>
         ))}
       </div>
     </section>

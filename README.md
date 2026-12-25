@@ -18,6 +18,7 @@ The site runs without a database. The enquiry form then tells visitors it is una
 | What | Where |
 | --- | --- |
 | Colours, for the page and every 3D scene | `src/lib/brand.ts` |
+| Fonts: Unbounded for text, and `src/fonts/nilazo-display.woff2` for headings and buttons (Unbounded redrawn, SIL Open Font License) | `src/app/globals.css`, `scripts/build-font.py` |
 | Email, WhatsApp, social links, site address | environment variables, see `.env.example` |
 | All page wording | `src/lib/content.ts` and `src/components/sections/` |
 | Demonstration projects | `src/lib/projects.ts` |

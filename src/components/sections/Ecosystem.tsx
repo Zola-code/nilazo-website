@@ -42,7 +42,7 @@ export function Ecosystem() {
             <motion.div key={selected ?? "none"} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.28 }}>
               {s ? (
                 <div className="grid gap-x-10 gap-y-4 md:grid-cols-12">
-                  <h3 className="text-3xl md:col-span-4 md:text-4xl">{s.title}</h3>
+                  <h3 className="text-xl md:col-span-4 md:text-2xl">{s.title}</h3>
                   <p className="text-muted md:col-span-4">{s.description}</p>
                   <div className="md:col-span-4">
                     <p>{s.together}</p>
@@ -50,7 +50,7 @@ export function Ecosystem() {
                   </div>
                 </div>
               ) : (
-                <p className="max-w-[24ch] font-serif text-[clamp(1.9rem,3.4vw,3rem)] italic leading-[1.1]">Six services, one team, and a single plan that ties them together.</p>
+                <p className="max-w-[24ch] font-display text-[clamp(1.22rem,2.31vw,2.04rem)] leading-[1.1]">Six services, one team, and a single plan that ties them together.</p>
               )}
             </motion.div>
           </AnimatePresence>

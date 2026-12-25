@@ -19,7 +19,7 @@ export function Hero() {
       <div className="wrap pointer-events-none relative flex flex-col justify-end pb-16 pt-[calc(3.5rem+max(50svh,20rem)-1rem)] lg:h-full lg:justify-center lg:pb-8 lg:pt-24">
         <div className="pointer-events-auto max-w-[43rem]">
           <p className="rise mb-5 text-sm font-medium tracking-[0.04em] text-muted lg:mb-7">DIGITAL SOLUTIONS • AI • TECHNOLOGY</p>
-          <h1 id="hero-title" className="rise text-[clamp(1.63rem,3.05vw,3.9rem)] leading-[1.08] lg:max-w-[9.6em]" style={{ animationDelay: "0.08s" }}>We Turn Ideas Into Intelligent Digital Experiences.</h1>
+          <h1 id="hero-title" className="rise text-[clamp(1.5rem,2.9vw,3.7rem)] leading-[1.18] lg:max-w-[10.4em]" style={{ animationDelay: "0.08s" }}>We Turn Ideas Into Intelligent Digital Experiences.</h1>
           <p className="rise lead mt-6 max-w-[30rem] lg:max-xl:max-w-[25rem] text-muted lg:mt-8" style={{ animationDelay: "0.18s" }}>From powerful websites and intelligent business systems to AI automation and digital growth, we engineer technology that moves your business forward.</p>
           <div className="rise mt-8 flex flex-col gap-3 sm:flex-row lg:max-[1439px]:flex-col lg:max-[1439px]:items-start lg:mt-10" style={{ animationDelay: "0.28s" }}>
             <Link href="/#contact" className="btn btn-primary">Start Your Project <Arrow /></Link>

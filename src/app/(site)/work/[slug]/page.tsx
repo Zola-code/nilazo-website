@@ -47,7 +47,7 @@ export default async function Work({ params }: Props) {
           <Link href="/#contact" className="btn btn-primary">Start a project like this <Arrow /></Link>
           {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">Visit the live site</a>}
         </div>
-        {next.slug !== p.slug && <Link href={`/work/${next.slug}`} className="group mt-24 block border-t border-line pt-10"><span className="text-muted">Next project</span><span className="mt-2 block font-display text-[clamp(1.6rem,4.76vw,4.08rem)] font-medium leading-none transition-colors group-hover:text-ember">{next.title}</span></Link>}
+        {next.slug !== p.slug && <Link href={`/work/${next.slug}`} className="group mt-24 block border-t border-line pt-10"><span className="text-muted">Next project</span><span className="mt-2 block font-display text-[clamp(1.6rem,4.76vw,4.08rem)] font-light leading-none transition-colors group-hover:text-ember">{next.title}</span></Link>}
       </div>
     </article>
   );

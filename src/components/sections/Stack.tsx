@@ -16,7 +16,7 @@ export function Stack() {
             {stack.map((s, i) => (
               <li key={s.layer} onPointerEnter={(e) => e.pointerType === "mouse" && setOn(i)} className="border-t border-line last:border-b">
                 <button type="button" aria-expanded={on === i} aria-controls={`layer-${i}`} onClick={() => setOn(i)} onFocus={() => setOn(i)} className="flex w-full items-baseline justify-between gap-6 py-4 text-left">
-                  <span className={`font-display text-lg font-medium transition-colors md:text-xl ${on === i ? "text-ink" : "text-muted"}`}>{s.layer}</span>
+                  <span className={`font-display text-lg font-light transition-colors md:text-xl ${on === i ? "text-ink" : "text-muted"}`}>{s.layer}</span>
                   <span className={`hidden text-right text-[0.85rem] text-muted transition-opacity sm:block ${on === i ? "opacity-0" : ""}`}>{s.items.slice(0, 2).join(", ")}…</span>
                 </button>
                 <div id={`layer-${i}`} className="acc" data-open={on === i}>

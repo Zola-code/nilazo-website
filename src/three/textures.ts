@@ -15,7 +15,7 @@ type Ctx = CanvasRenderingContext2D;
 
 export async function fontsReady() {
   if (typeof document === "undefined" || !document.fonts) return;
-  const load = Promise.all([document.fonts.load(`600 40px ${HEAD}`), document.fonts.load(`500 20px ${BODY}`)]);
+  const load = Promise.all([document.fonts.load(`400 40px ${HEAD}`), document.fonts.load(`400 20px ${BODY}`)]);
   await Promise.race([load, new Promise((r) => setTimeout(r, 1500))]).catch(() => {});
 }
 
@@ -46,7 +46,7 @@ const dot = (c: Ctx, x: number, y: number, r: number, fill: string) => {
 };
 const txt = (c: Ctx, s: string, x: number, y: number, size: number, fill: string, weight = 500, head = false) => {
   c.fillStyle = fill;
-  c.font = `${Math.min(weight, 500)} ${size * 0.78}px ${head ? HEAD : BODY}`;
+  c.font = `${Math.min(weight, 400)} ${size * 0.78}px ${head ? HEAD : BODY}`;
   c.fillText(s, x, y);
 };
 const dots = (c: Ctx) => [930, 958, 986].forEach((x, i) => dot(c, x, 34, 9, i === 1 ? G3 : O));

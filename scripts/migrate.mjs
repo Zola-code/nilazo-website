@@ -1,8 +1,10 @@
-// Applies db/migrations/*.sql in order, once each. Usage: DATABASE_URL=... npm run db:migrate
+// Applies db/migrations/*.sql in order, once each. Reads DATABASE_URL from the shell, or from .env.local.
+import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import pg from "pg";
 
-if (!process.env.DATABASE_URL) throw new Error("Set DATABASE_URL first");
+if (!process.env.DATABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
+if (!process.env.DATABASE_URL) throw new Error("Set DATABASE_URL in .env.local or in your shell first");
 const ca = process.env.DATABASE_CA_CERT?.replace(/\\n/g, "\n");
 const client = new pg.Client({ connectionString: process.env.DATABASE_URL, ...(ca && { ssl: { ca } }) });
 await client.connect();
